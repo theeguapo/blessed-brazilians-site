@@ -1,6 +1,9 @@
 import Scribble from '@/components/Scribble';
 import Motion from '@/components/Motion';
-import { getProducts } from '@/lib/products';
+import SignupForm from '@/components/SignupForm';
+import ProductCard from '@/components/ProductCard';
+import Link from 'next/link';
+import { getFeatured } from '@/lib/products';
 
 // Re-fetch products from Wix at most every 5 minutes.
 export const revalidate = 300;
@@ -23,15 +26,8 @@ const LOOKS = [
   { img: 'look-5', cap: '05 / After service' },
 ];
 
-const NAV = [
-  ['#shop', 'Shop'],
-  ['#drop', 'Capítulo 01'],
-  ['#story', 'Story'],
-  ['#footer', 'Archive'],
-];
-
 export default async function Home() {
-  const { items, source } = await getProducts(8);
+  const { items, source } = await getFeatured(8);
 
   return (
     <>
@@ -44,23 +40,6 @@ export default async function Home() {
           <Scribble shape="ellipse" seed={3} w={220} h={140} />
         </div>
         <span className="loader__count mono">000</span>
-      </div>
-
-      {/* Header */}
-      <header className="nav">
-        <a href="#top" className="nav__logo">Blessed Brazilians</a>
-        <nav className="nav__links" aria-label="Main">
-          {NAV.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
-        </nav>
-        <div className="nav__meta mono">
-          <span className="clock" data-tz="America/New_York" data-label="QNS">QNS --:--</span>
-          <span className="clock" data-tz="America/Sao_Paulo" data-label="SP">SP --:--</span>
-          <a href="#shop" className="nav__bag">Bag <span className="badge">0</span></a>
-        </div>
-        <button className="nav__burger mono" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
-      </header>
-      <div className="mobile-menu" id="mobile-menu" hidden>
-        {NAV.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
       </div>
 
       <main id="top">
@@ -137,14 +116,7 @@ export default async function Home() {
                 ))}
               </div>
             </div>
-            <form className="signup" data-signup>
-              <label className="mono" htmlFor="email-drop">Get in one hour early</label>
-              <div className="signup__row">
-                <input id="email-drop" type="email" required placeholder="your@email.com" />
-                <button type="submit" className="mono">Join</button>
-              </div>
-              <p className="signup__done hand" hidden>you&apos;re on the list. (not connected yet, nothing was sent)</p>
-            </form>
+            <SignupForm id="email-drop" label="Get in one hour early" thanks="you&apos;re on the list." />
           </div>
         </section>
 
@@ -157,20 +129,9 @@ export default async function Home() {
           </div>
           {source === 'sample' && <p className="mono sample-note">Sample products. Live Wix products appear once the store is connected.</p>}
           <div className="grid">
-            {items.map((p, i) => (
-              <article className="card" key={p.id} tabIndex={0}>
-                <a href={`#shop`} className="card__media" aria-label={p.name}>
-                  {p.tag && <span className="card__tag mono">{p.tag}</span>}
-                  {p.image && <img src={p.image} alt={p.name} loading="lazy" />}
-                  {p.altImage && <img className="alt" src={p.altImage} alt="" loading="lazy" />}
-                  <Scribble shape="ellipse" seed={20 + i} w={120} h={120} className="card__circle" />
-                  {p.note && <span className="card__note hand">{p.note}</span>}
-                </a>
-                <div className="card__info"><span>{p.name}</span><span>{p.price}</span></div>
-              </article>
-            ))}
+            {items.map((p, i) => <ProductCard key={p.id} p={p} i={i} />)}
           </div>
-          <a className="shop__all mono" href="#shop">View all pieces →</a>
+          <Link className="shop__all mono" href="/shop">View all pieces →</Link>
         </section>
 
         {/* Story */}
@@ -188,34 +149,6 @@ export default async function Home() {
           </div>
         </section>
       </main>
-
-      {/* Footer */}
-      <footer className="footer" id="footer">
-        <div className="footer__top">
-          <form className="signup" data-signup>
-            <label className="mono" htmlFor="email-foot">Letters from Queens. Drops first, no spam.</label>
-            <div className="signup__row">
-              <input id="email-foot" type="email" required placeholder="your@email.com" />
-              <button type="submit" className="mono">Join</button>
-            </div>
-            <p className="signup__done hand" hidden>obrigado. (not connected yet, nothing was sent)</p>
-          </form>
-          <ul className="footer__links mono">
-            {[...NAV, ['#footer', 'Size guide'], ['#footer', 'Contact']].map(([href, label]) => (
-              <li key={label}><a href={href}>{label}</a></li>
-            ))}
-            <li><a href="https://www.instagram.com/blessed_brazilians" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-          </ul>
-        </div>
-        <div className="footer__word display" aria-label="Blessed Brazilians">
-          <span>Blessed</span><span>Brazilians</span>
-        </div>
-        <div className="footer__base mono">
-          <span>© {new Date().getFullYear()} Blessed Brazilians</span>
-          <span>Corona, Queens, NY</span>
-          <span className="hand footer__secret">Jo 15:5</span>
-        </div>
-      </footer>
 
       {/* Design panel: review tool while fonts and accent are being chosen. Remove before launch. */}
       <aside className="panel mono" data-panel>

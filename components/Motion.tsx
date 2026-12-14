@@ -60,14 +60,6 @@ export default function Motion() {
       }
     });
 
-    /* Clocks */
-    const tick = () => $$('.clock').forEach(c => {
-      const t = new Intl.DateTimeFormat('en-US', { timeZone: c.dataset.tz, hour: 'numeric', minute: '2-digit' }).format(new Date());
-      c.textContent = `${c.dataset.label} ${t}`;
-    });
-    tick();
-    const clockTimer = setInterval(tick, 15000);
-
     /* Countdown */
     const cd = $('[data-drop]');
     const target = cd ? new Date(cd.dataset.drop!).getTime() : 0;
@@ -80,30 +72,8 @@ export default function Motion() {
     countdown();
     const cdTimer = setInterval(countdown, 1000);
 
-    /* Sign-up forms: not connected to anything yet */
-    $$<HTMLFormElement>('[data-signup]').forEach(f => on(f, 'submit', e => {
-      e.preventDefault();
-      const done = f.querySelector<HTMLElement>('.signup__done');
-      if (done) done.hidden = false;
-      const input = f.querySelector('input');
-      if (input) input.value = '';
-    }));
-
-    /* Mobile menu */
-    const burger = $('.nav__burger');
-    const menu = $('#mobile-menu');
-    const toggleMenu = () => {
-      if (!menu || !burger) return;
-      const open = menu.hidden;
-      menu.hidden = !open;
-      burger.textContent = open ? 'Close' : 'Menu';
-      burger.setAttribute('aria-expanded', String(open));
-    };
-    on(burger, 'click', toggleMenu);
-    on(menu, 'click', e => { if ((e.target as HTMLElement).tagName === 'A') toggleMenu(); });
-
     const loader = $('.loader');
-    const stopAll = () => { clearInterval(clockTimer); clearInterval(cdTimer); cleanups.forEach(f => f()); };
+    const stopAll = () => { clearInterval(cdTimer); cleanups.forEach(f => f()); };
 
     if (reduce) {
       if (loader) loader.style.display = 'none';
@@ -116,8 +86,8 @@ export default function Motion() {
     const raf = (t: number) => lenis.raf(t * 1000);
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
-    $$<HTMLAnchorElement>('a[href^="#"]').forEach(a => on(a, 'click', e => {
-      const el = document.querySelector(a.getAttribute('href')!);
+    $$<HTMLAnchorElement>('a[href^="#"], a[href^="/#"]').forEach(a => on(a, 'click', e => {
+      const el = document.querySelector(a.getAttribute('href')!.replace(/^\//, ''));
       if (el) { e.preventDefault(); lenis.scrollTo(el as HTMLElement, { duration: 1.4 }); }
     }));
 
