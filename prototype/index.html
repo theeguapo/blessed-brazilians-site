@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-fonts="1" data-accent="none">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blessed Brazilians · Capítulo 01 (prototype)</title>
+  <meta name="claude:search" content="A homepage prototype for a streetwear clothing brand, in a raw zine style with hand-drawn titles over black and white placeholder photos. Scroll to see titles write themselves, a pinned horizontal lookbook, a drop countdown and a product grid with hidden notes. A design panel switches font pairings and accent colours." />
+  <meta name="description" content="Streetwear from Corona, Queens. Brazilian roots. Capítulo 01 out soon." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- All three font pairings load so the Design panel can switch live. The real site loads only the chosen one. -->
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@600&family=Anton&family=Inter+Tight:wght@400;500;700&family=Rock+Salt&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="vendor/lenis.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- PRELOADER -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__mark">
+      <span class="hand">BB</span>
+      <svg class="scribble" data-shape="ellipse" data-seed="3" viewBox="0 0 220 140"></svg>
+    </div>
+    <span class="loader__count mono">000</span>
+  </div>
+
+  <!-- HEADER -->
+  <header class="nav">
+    <a href="#top" class="nav__logo">Blessed Brazilians</a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#drop">Capítulo 01</a>
+      <a href="#story">Story</a>
+      <a href="#footer">Archive</a>
+    </nav>
+    <div class="nav__meta mono">
+      <span class="clock" data-tz="America/New_York" data-label="QNS">QNS --:--</span>
+      <span class="clock" data-tz="America/Sao_Paulo" data-label="SP">SP --:--</span>
+      <a href="#shop" class="nav__bag">Bag <span class="badge">0</span></a>
+    </div>
+    <button class="nav__burger mono" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="#shop">Shop</a><a href="#drop">Capítulo 01</a><a href="#story">Story</a><a href="#footer">Archive</a>
+  </div>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__media">
+        <img src="img/hero.jpg" alt="Placeholder: flash photo of the crew at night in Corona, Queens" />
+        <div class="grain"></div>
+      </div>
+      <div class="hero__title">
+        <h1 class="display write" data-write>Capítulo&nbsp;01</h1>
+        <svg class="scribble hero__underline" data-shape="underline" data-seed="7" viewBox="0 0 600 60"></svg>
+        <p class="hand hero__note write" data-write>domingo.</p>
+      </div>
+      <div class="hero__foot mono">
+        <span>Corona, Queens → São Paulo</span>
+        <span class="hero__scroll">Scroll</span>
+        <span>Drop 17.01.27*</span>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee mono" aria-hidden="true">
+      <div class="marquee__inner">
+        <span>Capítulo 01 ✦ Domingo ✦ Queens, NY ✦ São Paulo ✦ Feito à mão ✦ Heavyweight cotton ✦&nbsp;</span>
+        <span>Capítulo 01 ✦ Domingo ✦ Queens, NY ✦ São Paulo ✦ Feito à mão ✦ Heavyweight cotton ✦&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- STATEMENT -->
+    <section class="statement" id="story-intro">
+      <p class="statement__kicker mono">( 01 ) Who we are</p>
+      <p class="statement__text body-xl" data-words>
+        It started as a
+        <span class="circled">youth group<svg class="scribble" data-shape="ellipse" data-seed="11" viewBox="0 0 220 120" preserveAspectRatio="none"></svg></span>
+        in Corona, Queens. Brazilian families, borrowed basements, too many friends in one car. It still is. The clothes just got better.
+      </p>
+      <div class="aside-wrap">
+        <svg class="scribble arrow" data-shape="arrow" data-seed="5" viewBox="0 0 160 90"></svg>
+        <p class="statement__aside hand write" data-write>every piece funds the next trip.</p>
+      </div>
+    </section>
+
+    <!-- DROP: pinned horizontal lookbook -->
+    <section class="drop" id="drop">
+      <div class="drop__pin">
+        <div class="drop__track">
+          <div class="drop__intro">
+            <p class="mono">( 02 ) New drop</p>
+            <h2 class="display write" data-write>Domingo</h2>
+            <p class="drop__copy">Capítulo 01. Five looks shot on a Sunday, from the church steps to the 7 train. Heavyweight cotton, made to be worn in.</p>
+            <p class="mono drop__hint">Keep scrolling →</p>
+          </div>
+          <figure class="look"><img src="img/look-1.jpg" alt="Placeholder look 1" loading="lazy" /><figcaption class="mono">01 / Varsity, 8:12 AM</figcaption></figure>
+          <figure class="look look--up"><img src="img/look-2.jpg" alt="Placeholder look 2" loading="lazy" /><figcaption class="mono">02 / Hoodie, rooftop</figcaption></figure>
+          <figure class="look"><img src="img/look-3.jpg" alt="Placeholder look 3" loading="lazy" /><figcaption class="mono">03 / The steps</figcaption><span class="hand look__note">Sl 23</span></figure>
+          <figure class="look look--up"><img src="img/look-4.jpg" alt="Placeholder look 4" loading="lazy" /><figcaption class="mono">04 / Beanie</figcaption></figure>
+          <figure class="look"><img src="img/look-5.jpg" alt="Placeholder look 5" loading="lazy" /><figcaption class="mono">05 / After service</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="drop__info">
+        <div class="countdown">
+          <p class="mono">Capítulo 01 opens in</p>
+          <div class="countdown__nums display" data-drop="2027-01-17T19:00:00-05:00">
+            <span><b data-u="d">00</b><i class="mono">days</i></span>
+            <span><b data-u="h">00</b><i class="mono">hrs</i></span>
+            <span><b data-u="m">00</b><i class="mono">min</i></span>
+            <span><b data-u="s">00</b><i class="mono">sec</i></span>
+          </div>
+        </div>
+        <form class="signup" data-signup>
+          <label class="mono" for="email-drop">Get in one hour early</label>
+          <div class="signup__row">
+            <input id="email-drop" type="email" required placeholder="your@email.com" />
+            <button type="submit" class="mono">Join</button>
+          </div>
+          <p class="signup__done hand" hidden>you're on the list. (prototype, nothing was sent)</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- SHOP GRID -->
+    <section class="shop" id="shop">
+      <div class="shop__head">
+        <p class="mono">( 03 ) Shop</p>
+        <h2 class="display write" data-write>A loja</h2>
+        <p class="mono shop__hint">Hover a piece. Each one has a note.</p>
+      </div>
+      <div class="grid" data-products></div>
+      <a class="shop__all mono" href="#shop">View all 16 pieces →</a>
+    </section>
+
+    <!-- STORY -->
+    <section class="story" id="story">
+      <div class="story__stack">
+        <img class="polaroid p1" src="img/story-1.jpg" alt="Placeholder archive photo 1" loading="lazy" />
+        <img class="polaroid p2" src="img/story-2.jpg" alt="Placeholder archive photo 2" loading="lazy" />
+        <img class="polaroid p3" src="img/story-3.jpg" alt="Placeholder archive photo 3" loading="lazy" />
+      </div>
+      <div class="story__text">
+        <p class="mono">( 04 ) Archive</p>
+        <h2 class="display write" data-write>Blessed looks different.</h2>
+        <p>No slogans on the front. The meaning is in the names, the tags and the people wearing it. Ask someone in the crew what their piece means and you'll get a story.</p>
+        <a href="#story" class="link mono">Read the story →</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="footer__top">
+      <form class="signup" data-signup>
+        <label class="mono" for="email-foot">Letters from Queens. Drops first, no spam.</label>
+        <div class="signup__row">
+          <input id="email-foot" type="email" required placeholder="your@email.com" />
+          <button type="submit" class="mono">Join</button>
+        </div>
+        <p class="signup__done hand" hidden>obrigado. (prototype, nothing was sent)</p>
+      </form>
+      <ul class="footer__links mono">
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#drop">Capítulo 01</a></li>
+        <li><a href="#story">Story</a></li>
+        <li><a href="#footer">Archive</a></li>
+        <li><a href="#footer">Size guide</a></li>
+        <li><a href="#footer">Contact</a></li>
+        <li><a href="https://www.instagram.com/blessed_brazilians" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="#footer">TikTok*</a></li>
+      </ul>
+    </div>
+    <div class="footer__word display" aria-label="Blessed Brazilians">
+      <span>Blessed</span><span>Brazilians</span>
+    </div>
+    <div class="footer__base mono">
+      <span>© 2026 Blessed Brazilians</span>
+      <span>Corona, Queens, NY</span>
+      <span class="hand footer__secret">Jo 15:5</span>
+    </div>
+  </footer>
+
+  <!-- DESIGN PANEL: review tool only, not part of the real site -->
+  <aside class="panel mono" data-panel>
+    <button class="panel__toggle" aria-expanded="false">Design ✎</button>
+    <div class="panel__body" hidden>
+      <p class="panel__title">Fonts</p>
+      <button data-set-fonts="1">1 · Marcador <small>Permanent Marker + Space Grotesk</small></button>
+      <button data-set-fonts="2">2 · Editorial <small>Instrument Serif + IBM Plex Mono + Caveat</small></button>
+      <button data-set-fonts="3">3 · Rua <small>Anton + Inter Tight + Rock Salt</small></button>
+      <p class="panel__title">Accent</p>
+      <button data-set-accent="none">Black &amp; white only</button>
+      <button data-set-accent="red">Marker red <small>#E3262D</small></button>
+      <button data-set-accent="green">Bandeira green <small>#0E7A3F</small></button>
+    </div>
+  </aside>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
