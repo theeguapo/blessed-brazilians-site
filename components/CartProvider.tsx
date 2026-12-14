@@ -8,6 +8,7 @@ import { createClient, OAuthStrategy, type Tokens } from '@wix/sdk';
 import { currentCart } from '@wix/ecom';
 import { redirects } from '@wix/redirects';
 import { wixImage } from '@/lib/wix-image';
+import { WIX_CLIENT_ID } from '@/lib/config';
 
 const STORES_APP_ID = '215238eb-22a5-4c36-9e7b-e7c08025e04e';
 const TOKENS_KEY = 'bb-wix-tokens';
@@ -56,7 +57,7 @@ function isNoCart(err: any) {
 }
 
 export default function CartProvider({ children }: { children: React.ReactNode }) {
-  const clientId = process.env.NEXT_PUBLIC_WIX_CLIENT_ID;
+  const clientId = WIX_CLIENT_ID;
   const enabled = Boolean(clientId);
   const [lines, setLines] = useState<CartLine[]>([]);
   const [subtotal, setSubtotal] = useState('');

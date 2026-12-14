@@ -3,6 +3,7 @@ import { cache } from 'react';
 import { createClient, OAuthStrategy } from '@wix/sdk';
 import { productsV3 } from '@wix/stores';
 import { wixImage } from './wix-image';
+import { WIX_CLIENT_ID } from './config';
 
 /* The Blessed Brazilians Wix store uses the V3 catalog (checked Dec 14, 2026). */
 
@@ -62,7 +63,7 @@ const withNotes = (p: Product): Product => ({ ...p, ...(NOTES[p.slug] ?? {}) });
 const cleanName = (n = '') => n.replace(/\bBlesse\b/g, 'Blessed').replace(/\s{2,}/g, ' ').trim();
 const stripTags = (h = '') => h.replace(/<\/(p|li|div|h\d)>/gi, '\n').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').trim();
 
-const clientId = () => process.env.NEXT_PUBLIC_WIX_CLIENT_ID;
+const clientId = () => WIX_CLIENT_ID;
 const wix = cache(() => createClient({ modules: { productsV3 }, auth: OAuthStrategy({ clientId: clientId()! }) }));
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
