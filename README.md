@@ -36,3 +36,16 @@ Behind a proxy (like Claude's cloud workspace), run Node with `NODE_USE_ENV_PROX
 - Email sign-up (the forms do nothing yet; they say so on submit).
 - Hosting (Vercel suggested) and pointing the domain at it.
 - Guesses to confirm: drop name "Domingo", drop date 17 Jan 2027, the product notes and verse references.
+
+## Email sign-ups (Wix contacts)
+
+The sign-up forms post to `/api/subscribe`, which creates a Wix contact and marks it subscribed to Email Marketing. It needs two server-only env vars in Vercel (never commit them):
+
+- `WIX_API_KEY`: Wix dashboard → Settings → API Keys → Generate, with Contacts and Email Marketing / Email Subscriptions permissions.
+- `WIX_SITE_ID`: the id after `/dashboard/` in your Wix dashboard URL.
+
+Until both are set the forms say "sign-ups open soon."
+
+## Design panel
+
+The font/accent panel is hidden on the live site. Open any page with `?design=1` to show it for that browser tab.

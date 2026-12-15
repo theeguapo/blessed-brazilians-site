@@ -4,9 +4,9 @@ import { useMemo, useState } from 'react';
 import { useCart } from './CartProvider';
 import type { Option, Variant } from '@/lib/products';
 
-type Props = { productId: string; basePrice: string; options: Option[]; variants: Variant[] };
+type Props = { productId: string; basePrice: string; baseCompareAt?: string; options: Option[]; variants: Variant[] };
 
-export default function AddToBag({ productId, basePrice, options, variants }: Props) {
+export default function AddToBag({ productId, basePrice, baseCompareAt, options, variants }: Props) {
   const { add, busy, enabled } = useCart();
   // Preselect options that only have one choice (e.g. a single colour).
   const [picked, setPicked] = useState<Record<string, string>>(() =>
@@ -30,7 +30,11 @@ export default function AddToBag({ productId, basePrice, options, variants }: Pr
 
   return (
     <div className="atb">
-      <p className="atb__price">{variant?.price || basePrice}</p>
+      <p className="atb__price">
+        {(variant ? variant.compareAt : baseCompareAt) && <s className="was">{variant ? variant.compareAt : baseCompareAt}</s>}
+        {variant?.price || basePrice}
+        {(variant ? variant.compareAt : baseCompareAt) && <span className="mono sale-tag">Sale</span>}
+      </p>
       {options.map(o => (
         <fieldset key={o.id} className="atb__opt">
           <legend className="mono">{o.name}{picked[o.id] ? `: ${o.choices.find(c => c.id === picked[o.id])?.name}` : ''}</legend>

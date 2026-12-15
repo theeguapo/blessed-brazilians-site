@@ -23,13 +23,19 @@ export default function Motion() {
 
     /* Design panel: fonts + accent, remembered per browser */
     const params = new URLSearchParams(location.search);
+    // The Design panel is a review tool: open the site with ?design=1 to see it.
+    if (params.get('design') === '1') { try { sessionStorage.setItem('bb-design-panel', '1'); } catch {} }
+    let showPanel = params.get('design') === '1';
+    try { showPanel = showPanel || sessionStorage.getItem('bb-design-panel') === '1'; } catch {}
+    html.classList.toggle('show-design', showPanel);
     let saved: { fonts?: string; accent?: string } = {};
     try { saved = JSON.parse(localStorage.getItem('bb-design') || '{}'); } catch {}
+    if (!showPanel) saved = {}; // public visitors always get the default look
     const state = { fonts: params.get('fonts') || saved.fonts || '1', accent: params.get('accent') || saved.accent || 'none' };
     const applyDesign = () => {
       html.dataset.fonts = state.fonts;
       html.dataset.accent = state.accent;
-      try { localStorage.setItem('bb-design', JSON.stringify(state)); } catch {}
+      if (showPanel) { try { localStorage.setItem('bb-design', JSON.stringify(state)); } catch {} }
       $$<HTMLButtonElement>('[data-set-fonts]').forEach(b => b.classList.toggle('on', b.dataset.setFonts === state.fonts));
       $$<HTMLButtonElement>('[data-set-accent]').forEach(b => b.classList.toggle('on', b.dataset.setAccent === state.accent));
       document.fonts.ready.then(() => ScrollTrigger.refresh());

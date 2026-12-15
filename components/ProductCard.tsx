@@ -12,7 +12,7 @@ export default function ProductCard({ p, i }: { p: Product; i: number }) {
         <Scribble shape="ellipse" seed={20 + i} w={120} h={120} className="card__circle" />
         {p.note && <span className="card__note hand">{p.note}</span>}
       </Link>
-      <div className="card__info"><span>{p.name}</span><span>{p.price}</span></div>
+      <div className="card__info"><span>{p.name}</span><span>{p.compareAt && <s className="was">{p.compareAt}</s>}{p.price}</span></div>
     </article>
   );
 }

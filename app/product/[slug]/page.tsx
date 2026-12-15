@@ -29,7 +29,7 @@ export default async function ProductPage({ params }: Props) {
         {p.tag && <p className="mono pdp__tag">{p.tag}</p>}
         <h1 className="pdp__name">{p.name}</h1>
         {p.note && <p className="hand pdp__note">{p.note}</p>}
-        <AddToBag productId={p.id} basePrice={p.price} options={p.options} variants={p.variants} />
+        <AddToBag productId={p.id} basePrice={p.price} baseCompareAt={p.compareAt} options={p.options} variants={p.variants} />
         {p.description && (
           <details className="pdp__details">
             <summary className="mono">Details</summary>

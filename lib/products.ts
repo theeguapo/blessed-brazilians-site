@@ -12,6 +12,8 @@ export type Product = {
   slug: string;
   name: string;
   price: string;
+  /** Old price when on sale (shown crossed out). */
+  compareAt?: string;
   image: string;
   altImage?: string;
   note?: string;
@@ -20,7 +22,7 @@ export type Product = {
 
 export type Choice = { id: string; name: string; inStock: boolean };
 export type Option = { id: string; name: string; choices: Choice[] };
-export type Variant = { id: string; choices: Record<string, string>; price: string; inStock: boolean; image?: string };
+export type Variant = { id: string; choices: Record<string, string>; price: string; compareAt?: string; inStock: boolean; image?: string };
 export type ProductDetail = Product & {
   images: string[];
   description: string;
@@ -67,6 +69,12 @@ const clientId = () => WIX_CLIENT_ID;
 const wix = cache(() => createClient({ modules: { productsV3 }, auth: OAuthStrategy({ clientId: clientId()! }) }));
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
+// Returns the formatted compare-at price only when it's really higher than the price.
+function onSale(actual: any, compare: any): string | undefined {
+  const a = Number(actual?.amount), c = Number(compare?.amount);
+  return c > a && compare?.formattedAmount ? compare.formattedAmount : undefined;
+}
+
 function toProduct(p: any): Product {
   const items = p.media?.itemsInfo?.items ?? [];
   return withNotes({
@@ -74,6 +82,7 @@ function toProduct(p: any): Product {
     slug: p.slug,
     name: cleanName(p.name),
     price: p.actualPriceRange?.minValue?.formattedAmount ?? '',
+    compareAt: onSale(p.actualPriceRange?.minValue, p.compareAtPriceRange?.minValue),
     image: wixImage(p.media?.main?.image),
     altImage: wixImage(items[1]?.image) || undefined,
   });
@@ -129,6 +138,7 @@ export const getProduct = cache(async (slug: string): Promise<ProductDetail | nu
       id: v._id,
       choices: Object.fromEntries((v.choices ?? []).map((c: any) => [c.optionChoiceIds?.optionId, c.optionChoiceIds?.choiceId])),
       price: v.price?.actualPrice?.formattedAmount ?? '',
+      compareAt: onSale(v.price?.actualPrice, v.price?.compareAtPrice),
       inStock: v.inventoryStatus?.inStock !== false,
       image: v.media?.image ? wixImage(v.media.image, 1200, 1500) : undefined,
     }));
