@@ -18,13 +18,16 @@ const words = (text: string) =>
     </span>
   ));
 
+/* Contact sheet frames. Photos live in public/img: replace a file with the same name to swap it. */
 const LOOKS = [
-  { img: 'look-1', cap: '01 / Varsity, 8:12 AM' },
-  { img: 'look-2', cap: '02 / Hoodie, rooftop', up: true },
-  { img: 'look-3', cap: '03 / The steps', note: 'Sl 23' },
-  { img: 'look-4', cap: '04 / Beanie', up: true },
-  { img: 'look-5', cap: '05 / After service' },
+  { img: 'look-1', cap: 'Varsity, 8:12 AM' },
+  { img: 'look-2', cap: 'Hoodie, rooftop', note: 'walk anyway.' },
+  { img: 'look-3', cap: 'The steps', note: 'Sl 23' },
+  { img: 'look-4', cap: 'Beanie, 7 train' },
+  { img: 'look-5', cap: 'After service', note: 'domingo.' },
 ];
+
+const MARQUEE = ['Capítulo 01', 'Domingo', 'Queens, NY', 'São Paulo', 'Feito à mão', 'Heavyweight'];
 
 export default async function Home() {
   const { items, source } = await getFeatured(8);
@@ -33,46 +36,67 @@ export default async function Home() {
     <>
       <Motion />
 
-      {/* Loader */}
+      {/* Loader: loading the film, then the first flash */}
       <div className="loader" aria-hidden="true">
-        <div className="loader__mark">
-          <span className="hand">BB</span>
-          <Scribble shape="ellipse" seed={3} w={220} h={140} />
-        </div>
-        <span className="loader__count mono">000</span>
+        <div className="loader__vf vf"><i /><i /><i /><i /></div>
+        <p className="loader__top mono"><span>Carregando filme</span><span>BB 400 · 36 exp</span></p>
+        <p className="loader__count display">00</p>
+        <p className="loader__bot mono"><span>Corona, Queens</span><span>São Paulo</span></p>
+        <div className="loader__flash" />
       </div>
 
       <main id="top">
-        {/* Hero */}
-        <section className="hero">
+        {/* Hero: dark room, your cursor is the light. Click for flash. */}
+        <section className="hero" data-cursor="Flash">
           <div className="hero__media">
-            <img src="/img/hero.jpg" alt="Placeholder: flash photo of the crew at night in Corona, Queens" />
+            <img className="hero__dark" src="/img/hero.jpg" alt="" />
+            <div className="hero__lit">
+              <img src="/img/hero.jpg" alt="Placeholder: flash photo of the crew at night in Corona, Queens" />
+              <span className="hand hero__secret">Jo 1:5</span>
+            </div>
             <div className="grain" />
           </div>
+          <div className="hero__flash" aria-hidden="true" />
           <div className="hero__title">
-            <h1 className="display write">Capítulo&nbsp;01</h1>
+            <p className="mono hero__kicker">Blessed Brazilians — Capítulo 01</p>
+            <h1 className="display hero__h1" data-split-manual>Capítulo&nbsp;01</h1>
             <Scribble shape="underline" seed={7} w={600} h={60} className="hero__underline" />
             <p className="hand hero__note write">domingo.</p>
           </div>
           <div className="hero__foot mono">
             <span>Corona, Queens → São Paulo</span>
-            <span className="hero__scroll">Scroll</span>
+            <span className="hero__hint">
+              <span className="only-fine">Move the light · click for flash</span>
+              <span className="only-touch">Tap for flash</span>
+            </span>
             <span>Drop 17.01.27*</span>
           </div>
         </section>
 
         {/* Marquee */}
-        <div className="marquee mono" aria-hidden="true">
+        <div className="marquee" aria-hidden="true">
           <div className="marquee__inner">
             {[0, 1].map(i => (
-              <span key={i}>Capítulo 01 ✦ Domingo ✦ Queens, NY ✦ São Paulo ✦ Feito à mão ✦ Heavyweight cotton ✦&nbsp;</span>
+              <span key={i} className="marquee__set">
+                {MARQUEE.map((m, j) => (
+                  <span key={j}><span className={`display${j % 2 ? ' o' : ''}`}>{m}</span><i className="mono">+</i></span>
+                ))}
+              </span>
             ))}
           </div>
         </div>
 
-        {/* Statement */}
+        {/* Revelar: develop / reveal */}
         <section className="statement">
-          <p className="statement__kicker mono">( 01 ) Who we are</p>
+          <p className="statement__kicker mono" data-scramble>( 01 ) Revelar</p>
+          <div className="define">
+            <h2 className="define__word serif" data-split>re·ve·lar</h2>
+            <p className="define__phon mono">/he.ve.ˈlaʁ/ · verbo · português</p>
+            <ol className="define__list">
+              <li><span className="mono">1.</span> to develop film. To bring an image up out of the dark.</li>
+              <li><span className="mono">2.</span> to reveal what was there all along.</li>
+            </ol>
+          </div>
           <p className="statement__text body-xl">
             {words('It started as a')}
             <span className="circled w">
@@ -87,23 +111,53 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* Drop */}
-        <section className="drop" id="drop">
-          <div className="drop__pin">
-            <div className="drop__track">
-              <div className="drop__intro">
-                <p className="mono">( 02 ) New drop</p>
-                <h2 className="display write">Domingo</h2>
-                <p className="drop__copy">Capítulo 01. Five looks shot on a Sunday, from the church steps to the 7 train. Heavyweight cotton, made to be worn in.</p>
-                <p className="mono drop__hint">Keep scrolling →</p>
+        {/* The cross of light: a slit in a dark wall opens into the drop */}
+        <section className="aperture" id="drop">
+          <div className="aperture__pin">
+            <div className="aperture__glow" aria-hidden="true"><i /></div>
+            <div className="aperture__win">
+              <img src="/img/drop-cover.jpg" alt="Placeholder: Capítulo 01 drop cover" />
+              <div className="grain" />
+            </div>
+            <div className="aperture__shade" aria-hidden="true" />
+            <div className="vf vf--ap" aria-hidden="true"><i /><i /><i /><i /></div>
+            <div className="hud mono" aria-hidden="true">
+              <span className="hud__tl"><b className="hud__rec" /> AF-S · <span data-hud="focus">0.6 m</span></span>
+              <span className="hud__tr">BB 400 · 35mm</span>
+              <span className="hud__bl"><span data-hud="f">f/16</span> · <span data-hud="exp">1/1000</span> · ISO 400</span>
+              <span className="hud__br">Capítulo 01</span>
+            </div>
+            <p className="aperture__line hand" aria-hidden="true">a luz entra.</p>
+            <div className="aperture__title">
+              <p className="mono aperture__kicker">( 02 ) New drop · Capítulo 01</p>
+              <h2 className="display aperture__h2" data-split-manual>Domingo</h2>
+              <p className="aperture__copy">Five looks shot on a Sunday, from the church steps to the 7 train. Heavyweight cotton, made to be worn in.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact sheet: frames develop from negative as you scroll */}
+        <section className="film">
+          <div className="film__pin">
+            <div className="film__track">
+              <div className="film__intro">
+                <p className="mono" data-scramble>( 03 ) Contact sheet</p>
+                <h2 className="display" data-split>Rolo 01</h2>
+                <p className="film__copy">One roll, one Sunday. Every frame comes up out of the dark as you scroll.</p>
+                <p className="mono film__hint"><span className="only-fine">Keep scrolling →</span><span className="only-touch">Swipe →</span></p>
               </div>
-              {LOOKS.map(l => (
-                <figure key={l.img} className={`look${l.up ? ' look--up' : ''}`}>
-                  <img src={`/img/${l.img}.jpg`} alt={`Placeholder ${l.cap}`} loading="lazy" />
-                  <figcaption className="mono">{l.cap}</figcaption>
-                  {l.note && <span className="hand look__note">{l.note}</span>}
-                </figure>
-              ))}
+              <div className="film__strip">
+                {LOOKS.map((l, i) => (
+                  <figure key={l.img} className="frame" data-frame data-cursor={`Frame ${String(i + 1).padStart(2, '0')}`}>
+                    <span className="frame__edge mono"><span>BB 400</span><span>▸ {i + 1}A</span></span>
+                    <div className="frame__img">
+                      <img src={`/img/${l.img}.jpg`} alt={`Placeholder look ${i + 1}: ${l.cap}`} loading="lazy" />
+                    </div>
+                    <figcaption className="mono">{String(i + 1).padStart(2, '0')} / {l.cap}</figcaption>
+                    {l.note && <span className="hand frame__note">{l.note}</span>}
+                  </figure>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -123,8 +177,8 @@ export default async function Home() {
         {/* Shop */}
         <section className="shop" id="shop">
           <div className="shop__head">
-            <p className="mono">( 03 ) Shop</p>
-            <h2 className="display write">A loja</h2>
+            <p className="mono" data-scramble>( 04 ) Shop</p>
+            <h2 className="display" data-split>A loja</h2>
             <p className="mono shop__hint">Hover a piece. Each one has a note.</p>
           </div>
           {source === 'sample' && <p className="mono sample-note">Sample products. Live Wix products appear once the store is connected.</p>}
@@ -134,27 +188,29 @@ export default async function Home() {
           <Link className="shop__all mono" href="/shop">View all pieces →</Link>
         </section>
 
-        {/* Story */}
+        {/* Archive: prints coming up in the tray */}
         <section className="story" id="story">
           <div className="story__stack">
             {[1, 2, 3].map(n => (
               <img key={n} className={`polaroid p${n}`} src={`/img/story-${n}.jpg`} alt={`Placeholder archive photo ${n}`} loading="lazy" />
             ))}
+            <p className="story__tray mono">Tray 02 · revelador · 20°C</p>
           </div>
           <div className="story__text">
-            <p className="mono">( 04 ) Archive</p>
-            <h2 className="display write">Blessed looks different.</h2>
+            <p className="mono" data-scramble>( 05 ) Archive</p>
+            <h2 className="display" data-split>Blessed looks <em className="serif">different.</em></h2>
             <p>No slogans on the front. The meaning is in the names, the tags and the people wearing it. Ask someone in the crew what their piece means and you&apos;ll get a story.</p>
             <a href="#story" className="link mono">Read the story →</a>
           </div>
         </section>
       </main>
 
-      {/* Design panel: review tool while fonts and accent are being chosen. Remove before launch. */}
+      {/* Design panel: review tool while fonts and accent are being chosen. Shows only with ?design=1. */}
       <aside className="panel mono" data-panel>
         <button className="panel__toggle" aria-expanded="false">Design ✎</button>
         <div className="panel__body" hidden>
           <p className="panel__title">Fonts</p>
+          <button data-set-fonts="4">4 · Revelação <small>Archivo Condensed + Instrument Serif + JetBrains Mono</small></button>
           <button data-set-fonts="1">1 · Marcador <small>Permanent Marker + Space Grotesk</small></button>
           <button data-set-fonts="2">2 · Editorial <small>Instrument Serif + IBM Plex Mono + Caveat</small></button>
           <button data-set-fonts="3">3 · Rua <small>Anton + Inter Tight + Rock Salt</small></button>

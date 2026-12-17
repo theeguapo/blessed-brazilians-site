@@ -21,13 +21,13 @@ export default async function ProductPage({ params }: Props) {
     <main className="page pdp">
       <div className="pdp__gallery">
         {p.images.map((src, i) => (
-          <img key={src + i} src={src} alt={i === 0 ? p.name : ''} loading={i === 0 ? 'eager' : 'lazy'} />
+          <img key={src + i} src={src} alt={i === 0 ? p.name : ''} loading={i === 0 ? 'eager' : 'lazy'} data-develop />
         ))}
       </div>
       <div className="pdp__info">
         <Link href="/shop" className="mono pdp__back">← Shop</Link>
         {p.tag && <p className="mono pdp__tag">{p.tag}</p>}
-        <h1 className="pdp__name">{p.name}</h1>
+        <h1 className="pdp__name" data-split>{p.name}</h1>
         {p.note && <p className="hand pdp__note">{p.note}</p>}
         <AddToBag productId={p.id} basePrice={p.price} baseCompareAt={p.compareAt} options={p.options} variants={p.variants} />
         {p.description && (

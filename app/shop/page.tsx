@@ -10,8 +10,8 @@ export default async function Shop() {
   return (
     <main className="page shop">
       <div className="shop__head">
-        <p className="mono">A loja · {items.length} pieces</p>
-        <h1 className="display">Shop</h1>
+        <p className="mono" data-scramble>A loja · {items.length} pieces</p>
+        <h1 className="display" data-split>Shop</h1>
       </div>
       {source === 'sample' && <p className="mono sample-note">Sample products. Live Wix products appear once the store is connected.</p>}
       <div className="grid">

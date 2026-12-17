@@ -16,8 +16,15 @@ export default function SiteFooter() {
           <li><a href="https://www.instagram.com/blessed_brazilians" target="_blank" rel="noopener noreferrer">Instagram</a></li>
         </ul>
       </div>
-      <div className="footer__word display" aria-label="Blessed Brazilians">
-        <span>Blessed</span><span>Brazilians</span>
+      {/* The wordmark sits in the dark; your cursor is a flashlight. There's a verse hidden in the dark. */}
+      <div className="footer__word display" aria-label="Blessed Brazilians" data-cursor="Light">
+        <div className="footer__dim" aria-hidden="true">
+          <span className="footer__line">Blessed</span><span className="footer__line">Brazilians</span>
+        </div>
+        <div className="footer__lit" aria-hidden="true">
+          <span className="footer__line">Blessed</span><span className="footer__line">Brazilians</span>
+          <span className="hand footer__hidden">a luz brilha nas trevas. Jo 1:5</span>
+        </div>
       </div>
       <div className="footer__base mono">
         <span>© {new Date().getFullYear()} Blessed Brazilians</span>

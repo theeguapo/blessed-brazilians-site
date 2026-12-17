@@ -16,11 +16,42 @@ With `NEXT_PUBLIC_WIX_CLIENT_ID` set, products, cart and checkout run live on th
 
 Behind a proxy (like Claude's cloud workspace), run Node with `NODE_USE_ENV_PROXY=1` so server-side calls to Wix go through it.
 
+## The concept: "Revelação"
+
+In Portuguese, *revelar* means both **to develop film** and **to reveal**. The whole site works like a darkroom, and the faith is in the light, never in slogans.
+
+| Moment | What happens |
+|---|---|
+| Loader | Film loads, the frame counter runs 00 → 36, then a camera flash (full version once per visit) |
+| Hero | The photo sits in the dark. Your cursor is a flashlight (on phones it wanders by itself). Click or tap for a flash. A hidden "Jo 1:5" only shows under the light. Scrolling floods the room with light. |
+| Revelar | A dictionary entry for *re·ve·lar*, then the youth-group story lighting up word by word |
+| The cross of light | Pinned. A tiny focus mark in a black viewfinder opens into a slit of light shaped like a cross (think Tadao Ando's Church of the Light), holds on "a luz entra.", then opens all the way into the drop photo and "Domingo" |
+| Contact sheet | Sideways film strip with sprocket holes. Each frame develops from negative to print as it passes, and the strip leans with your scroll speed |
+| Shop | Product photos develop from negative as they arrive; the cursor frames each piece like a viewfinder |
+| Archive | Polaroids come up out of blank paper like prints in a developer tray |
+| Footer | The wordmark sits in the dark until your light passes over it. "a luz brilha nas trevas. Jo 1:5" is hidden there |
+| Everywhere | Viewfinder cursor, iris (camera aperture) transition between pages, a "36 exp" frame counter on the right edge, moving film grain |
+
+Everything turns off for visitors who ask their device for reduced motion: they get the same page, fully lit and still.
+
+## Photo slots (`public/img/`)
+
+Replace a file with the same name. Keep roughly the same shape.
+
+| File | Where | Shape |
+|---|---|---|
+| `hero.jpg` | Hero (dark room + flashlight) | Landscape, ~1800×1100 |
+| `drop-cover.jpg` | Revealed through the cross of light | Landscape, ~2000×1250. Strong light in the middle reads best |
+| `look-1.jpg` … `look-5.jpg` | Contact sheet frames | Portrait 3:4, ~900×1200 |
+| `story-1.jpg` … `story-3.jpg` | Archive polaroids | Portrait, ~700×850 |
+
 ## How the pieces fit
 | File | What it does |
 |---|---|
 | `app/page.tsx` | Homepage markup: hero, marquee, statement, drop lookbook + countdown, shop grid, story, footer |
-| `components/Motion.tsx` | All motion: Lenis smooth scroll, GSAP ScrollTrigger, self-writing titles, pinned lookbook, design panel, clocks |
+| `components/Motion.tsx` | Homepage scenes: loader, hero flashlight + flash, cross of light, contact sheet, archive prints, countdown, design panel |
+| `components/MotionRoot.tsx` | Site-wide motion: viewfinder cursor, iris page transitions, frame counter, footer flashlight, letter-by-letter titles (`data-split`), develop-from-negative photos (`data-develop`) |
+| `lib/smooth.ts` | The one shared GSAP + Lenis setup |
 | `components/Scribble.tsx`, `lib/scribble.ts` | The hand-drawn circles, underlines and arrows that draw themselves |
 | `lib/products.ts` | Wix product loading (all, featured, by slug with sizes/colours), sample fallback, hidden notes per product |
 | `app/shop/page.tsx` | All products |
@@ -29,7 +60,7 @@ Behind a proxy (like Claude's cloud workspace), run Node with `NODE_USE_ENV_PROX
 | `app/globals.css` | Palette, three font pairings, layout |
 
 ## Still to decide or build
-- Font pairing and accent colour (use the **Design ✎** button, then remove the panel and unused fonts).
+- Font pairing and accent colour. New default is **4 · Revelação** (Archivo Condensed + Instrument Serif + JetBrains Mono, Permanent Marker for notes). Use the **Design ✎** button (`?design=1`) to compare, then remove the panel and unused fonts.
 - Real photos, logo, and handwriting scans for the titles.
 - Story page.
 - In Wix Headless settings, add the live site's domain as an allowed redirect domain so checkout returns to it.
