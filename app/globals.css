@@ -385,7 +385,8 @@ html[data-accent="red"] .footer .signup__done, html[data-accent="green"] .footer
   .aside-wrap { margin-left: 22vw; }
   .arrow { left: -90px; width: 90px; top: -60px; }
   .define__list li { grid-template-columns: 26px 1fr; }
-  .hud { font-size: 9px; }
+  .hud { font-size: 9px; inset: 86px 30px 34px; }
+  .vf--ap { inset: 70px 14px 18px; } /* keep the viewfinder clear of the header */
   .hud__tr, .hud__br { display: none !important; }
   .aperture__line { top: calc(47% + 40vmin); }
   .aperture__h2 { font-size: clamp(72px, 25vw, 200px); }
