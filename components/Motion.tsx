@@ -123,7 +123,8 @@ export default function Motion() {
         if ((e.target as HTMLElement).closest('a, button')) return;
         const diag = Math.hypot(innerWidth, innerHeight);
         gsap.timeline()
-          .fromTo('.hero__flash', { opacity: 0.95 }, { opacity: 0, duration: 0.9, ease: 'power3.out' }, 0)
+          .set('.hero__flash', { opacity: 1 }, 0)
+          .to('.hero__flash', { opacity: 0, duration: 1, ease: 'power3.out' }, 0.09)
           .to(L, { flash: diag, duration: 0.06, ease: 'none' }, 0)
           .to(L, { flash: 0, duration: 1.8, ease: 'power2.inOut' }, 0.35)
           .fromTo('.hero__media', { scale: 1.025 }, { scale: 1, duration: 0.8, ease: 'expo.out' }, 0);
@@ -281,6 +282,17 @@ export default function Motion() {
       mm.add('(max-width: 768px)', () => {
         const track = $('.film__strip');
         if (!track) return;
+        // One small nudge when the strip arrives, so it's obvious it swipes
+        ScrollTrigger.create({
+          trigger: track, start: 'top 75%', once: true,
+          onEnter: () => {
+            if (track.scrollLeft > 0) return;
+            const nudge = { x: 0 };
+            gsap.timeline({ onUpdate: () => { track.scrollLeft = nudge.x; } })
+              .to(nudge, { x: 90, duration: 0.7, ease: 'power2.inOut' })
+              .to(nudge, { x: 0, duration: 0.8, ease: 'power3.inOut' }, '+=0.15');
+          },
+        });
         $$('.frame').forEach(fr => {
           const img = fr.querySelector('img');
           gsap.fromTo(img, { filter: NEGATIVE }, { filter: DEVELOPED, ease: 'none', scrollTrigger: { trigger: fr, scroller: track, horizontal: true, start: 'left 100%', end: 'left 20%', scrub: true } });

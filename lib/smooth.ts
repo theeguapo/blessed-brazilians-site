@@ -12,6 +12,8 @@ let registered = false;
 export function setupGsap() {
   if (!registered && typeof window !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin);
+    // Phones: don't recalculate (and jump) when the address bar slides in and out while scrolling.
+    ScrollTrigger.config({ ignoreMobileResize: true });
     registered = true;
   }
   return gsap;

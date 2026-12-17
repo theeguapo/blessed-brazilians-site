@@ -167,10 +167,15 @@ export default function MotionRoot() {
       const st = ScrollTrigger.create({
         trigger: word, start: 'top bottom', end: 'bottom top', refreshPriority: -1,
         onToggle: s => { active = s.isActive; },
-        onUpdate: s => { if (!moved || !fine) { L.tx = 10 + s.progress * 120; L.ty = 55; } },
+        onUpdate: s => { if (fine && !moved) { L.tx = 10 + s.progress * 120; L.ty = 55; } },
       });
       const tick = () => {
         if (!active) return;
+        if (!fine) {
+          // Phones: the light sweeps slowly back and forth across the name
+          const t = performance.now() / 1000;
+          L.tx = 50 + 46 * Math.sin(t * 0.55); L.ty = 50 + 18 * Math.sin(t * 0.9 + 1);
+        }
         L.x += (L.tx - L.x) * 0.1; L.y += (L.ty - L.y) * 0.1;
         word.style.setProperty('--fx', `${L.x}%`);
         word.style.setProperty('--fy', `${L.y}%`);

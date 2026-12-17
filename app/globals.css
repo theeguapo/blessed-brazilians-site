@@ -403,7 +403,15 @@ html[data-accent="red"] .footer .signup__done, html[data-accent="green"] .footer
   .card__circle { width: 48px; height: 48px; }
   .shop__head { grid-template-columns: 1fr; }
   .footer__base { flex-wrap: wrap; }
-  .footer__hidden { right: 2%; top: 40%; }
+  /* sits in the empty space beside "Blessed" */
+  .footer__hidden { right: 0; top: 10%; max-width: 8.5em; text-align: right; font-size: 15px; transform: rotate(-4deg); }
+  .story__stack { margin-bottom: 40px; }
+  .story__tray { bottom: -10px; }
+  /* Comfortable tap targets in the header */
+  .nav { padding-top: 10px; padding-bottom: 10px; }
+  .nav__mobile { gap: 6px; }
+  .nav__mobile .nav__bag, .nav__mobile .nav__burger { min-height: 44px; min-width: 44px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; }
+  .nav__mobile .nav__burger { margin-right: -8px; }
   .panel__body { width: calc(100vw - 28px); }
 }
 
