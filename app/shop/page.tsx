@@ -10,12 +10,12 @@ export default async function Shop() {
   return (
     <main className="page shop">
       <div className="shop__head">
-        <p className="mono" data-scramble>A loja · {items.length} pieces</p>
-        <h1 className="display" data-split>Shop</h1>
+        <h1 className="display" data-split>A loja</h1>
+        <p>{items.length} pieces</p>
       </div>
-      {source === 'sample' && <p className="mono sample-note">Sample products. Live Wix products appear once the store is connected.</p>}
+      {source === 'sample' && <p className="sample-note">Sample products. Live Wix products appear once the store is connected.</p>}
       <div className="grid">
-        {items.map((p, i) => <ProductCard key={p.id} p={p} i={i} />)}
+        {items.map(p => <ProductCard key={p.id} p={p} />)}
       </div>
     </main>
   );

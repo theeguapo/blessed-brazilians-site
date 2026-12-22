@@ -1,10 +1,10 @@
 # Blessed Brazilians website
 
-The new site for Blessed Brazilians: a custom front end in the Piet / zine style, with **Wix Headless** behind it. Products, orders, payments and checkout stay in Wix, and this repo is only what people see.
+The new site for Blessed Brazilians: a custom front end, with **Wix Headless** behind it. Products, orders, payments and checkout stay in Wix, and this repo is only what people see.
 
 - `app/`, `components/`, `lib/`: the Next.js site
 - `prototype/`: the original static homepage prototype (open `prototype/index.html` in a browser)
-- `public/img/`: photos. Everything there now is a grey **PLACEHOLDER** that says which shot belongs there. Replace a file with the same name to swap a photo in.
+- `public/img/`: photos. Everything there now is a stand-in. Replace a file with the same name to swap a photo in.
 
 ## Run it locally
 ```bash
@@ -16,57 +16,56 @@ With `NEXT_PUBLIC_WIX_CLIENT_ID` set, products, cart and checkout run live on th
 
 Behind a proxy (like Claude's cloud workspace), run Node with `NODE_USE_ENV_PROXY=1` so server-side calls to Wix go through it.
 
-## The concept: "Revelação"
+## The concept: "Revelação", version 2
 
-In Portuguese, *revelar* means both **to develop film** and **to reveal**. The whole site works like a darkroom, and the faith is in the light, never in slogans.
+In Portuguese, *revelar* means both **to develop film** and **to reveal**. This version follows how a real darkroom works. You start under a red safelight, because photo paper can't see red. Halfway down the page the lamp goes out and white light comes in through a cross cut in a concrete wall. From there the page is white paper. The faith is in the light, never in slogans.
+
+Red only ever means the safelight or the red pencil used to mark prints.
 
 | Moment | What happens |
 |---|---|
-| Loader | Film loads, the frame counter runs 00 → 36, then a camera flash (full version once per visit) |
-| Hero | The photo sits in the dark. Your cursor is a flashlight (on phones it wanders by itself). Click or tap for a flash. A hidden "Jo 1:5" only shows under the light. Scrolling floods the room with light. |
-| Revelar | A dictionary entry for *re·ve·lar*, then the youth-group story lighting up word by word |
-| The cross of light | Pinned. A tiny focus mark in a black viewfinder opens into a slit of light shaped like a cross (think Tadao Ando's Church of the Light), holds on "a luz entra.", then opens all the way into the drop photo and "Domingo" |
-| Contact sheet | Sideways film strip with sprocket holes. Each frame develops from negative to print as it passes, and the strip leans with your scroll speed |
-| Shop | Product photos develop from negative as they arrive; the cursor frames each piece like a viewfinder |
-| Archive | Polaroids come up out of blank paper like prints in a developer tray |
-| Footer | The wordmark sits in the dark until your light passes over it. "a luz brilha nas trevas. Jo 1:5" is hidden there |
-| Everywhere | Viewfinder cursor, iris (camera aperture) transition between pages, a "36 exp" frame counter on the right edge, moving film grain |
+| The tray | A print lies in developer (real water simulation). Stirring brings the picture up faster. The title is the part of the paper left white. Click or tap for white light: a red pencil note shows on the border, because red pencil is invisible under red light |
+| The drying line | Live products right after the opening, as prints pegged on a line. Each is a pendulum that swings as you scroll. Hover (or centre it on a phone) for white light and true colour |
+| The room | *Revelar*, the youth-group story, the lamp dies, a crack of light climbs the wall and crosses it, then the film overexposes to white. Light, beams, floor reflection and the long shadow are all traced from the same sun, which follows the cursor a little |
+| Domingo | The title starts as slits and settles into letters; the cover opens from a crack |
+| Rolo 01 | Up to 36 live products and lookbook shots as negatives on a light table. The loupe shows them for real, in colour. Red pencil circles the first picks |
+| A loja, Story | Products, then archive prints dropped on the table |
+| Footer | The sun through the cross falls across the name and follows the cursor |
+| Between pages | A slit of light crosses the screen, like a camera's shutter |
 
-Everything turns off for visitors who ask their device for reduced motion: they get the same page, fully lit and still.
+Visitors who ask for reduced motion, or whose browser has no WebGL, get still versions of the same scenes.
 
 ## Photo slots (`public/img/`)
 
-Replace a file with the same name. Keep roughly the same shape.
+Replace a file with the same name. Everything there now is a computer-made stand-in, rendered with the room shader.
 
 | File | Where | Shape |
 |---|---|---|
-| `hero.jpg` | Hero (dark room + flashlight) | Landscape, ~1800×1100 |
-| `drop-cover.jpg` | Revealed through the cross of light | Landscape, ~2000×1250. Strong light in the middle reads best |
-| `look-1.jpg` … `look-5.jpg` | Contact sheet frames | Portrait 3:4, ~900×1200 |
-| `story-1.jpg` … `story-3.jpg` | Archive polaroids | Portrait, ~700×850 |
+| `hero.jpg` | The print in the tray (shown in black and white; the title covers the bottom third) | Landscape, ~1800x1100, subject a little right of centre |
+| `drop-cover.jpg` | Under "Domingo" | Landscape, ~2000x1250 |
+| `look-1.jpg` ... `look-5.jpg` | Lookbook frames on the contact sheet | Portrait, ~900x1200 |
+| `story-1.jpg` ... `story-3.jpg` | Archive prints | Portrait, ~700x850 |
+| `room.jpg` | Still of the room for browsers without WebGL. Leave it | |
 
 ## How the pieces fit
+
 | File | What it does |
 |---|---|
-| `app/page.tsx` | Homepage markup: hero, marquee, statement, drop lookbook + countdown, shop grid, story, footer |
-| `components/Motion.tsx` | Homepage scenes: loader, hero flashlight + flash, cross of light, contact sheet, archive prints, countdown, design panel |
-| `components/MotionRoot.tsx` | Site-wide motion: viewfinder cursor, iris page transitions, frame counter, footer flashlight, letter-by-letter titles (`data-split`), develop-from-negative photos (`data-develop`) |
-| `lib/smooth.ts` | The one shared GSAP + Lenis setup |
-| `components/Scribble.tsx`, `lib/scribble.ts` | The hand-drawn circles, underlines and arrows that draw themselves |
-| `lib/products.ts` | Wix product loading (all, featured, by slug with sizes/colours), sample fallback, hidden notes per product |
-| `app/shop/page.tsx` | All products |
-| `app/product/[slug]/page.tsx`, `components/AddToBag.tsx` | Product page with gallery, size/colour picker, add to bag |
-| `components/CartProvider.tsx`, `components/CartDrawer.tsx` | Wix cart (per-browser visitor session) and the slide-out bag; Checkout opens Wix's hosted checkout |
-| `app/globals.css` | Palette, three font pairings, layout |
+| `app/page.tsx` | Homepage order and copy, lookbook names, drop date |
+| `components/Tray.tsx`, `lib/gl/tray.ts` | The opening: water, developing, white light |
+| `components/DryingLine.tsx` | Products on the line |
+| `components/Room.tsx`, `lib/gl/room.ts` | The room: scroll timeline, and the light itself |
+| `components/ContactSheet.tsx` | Negatives and loupe |
+| `components/Motion.tsx` | Drop title and cover, countdown, archive prints |
+| `components/MotionRoot.tsx` | Site-wide: shutter page change, header colour, footer sun, titles, photos developing |
+| `lib/gl/core.ts` | WebGL helpers, and the quality drop for slow devices |
+| `lib/products.ts` | Wix products, homepage picks, hidden notes |
+| `components/CartProvider.tsx`, `components/CartDrawer.tsx`, `components/AddToBag.tsx` | Wix bag and checkout |
 
-## Still to decide or build
-- Font pairing and accent colour. New default is **4 · Revelação** (Archivo Condensed + Instrument Serif + JetBrains Mono, Permanent Marker for notes). Use the **Design ✎** button (`?design=1`) to compare, then remove the panel and unused fonts.
-- Real photos, logo, and handwriting scans for the titles.
-- Story page.
-- In Wix Headless settings, add the live site's domain as an allowed redirect domain so checkout returns to it.
-- Email sign-up (the forms do nothing yet; they say so on submit).
-- Hosting (Vercel suggested) and pointing the domain at it.
-- Guesses to confirm: drop name "Domingo", drop date 17 Jan 2027, the product notes and verse references.
+## Still to decide
+
+- Real photos, logo.
+- Guesses to confirm: drop name "Domingo", drop date 17 Jan 2027, product notes and verse references.
 
 ## Email sign-ups (Wix contacts)
 
@@ -76,7 +75,3 @@ The sign-up forms post to `/api/subscribe`, which creates a Wix contact and mark
 - `WIX_SITE_ID`: the id after `/dashboard/` in your Wix dashboard URL.
 
 Until both are set the forms say "sign-ups open soon."
-
-## Design panel
-
-The font/accent panel is hidden on the live site. Open any page with `?design=1` to show it for that browser tab.

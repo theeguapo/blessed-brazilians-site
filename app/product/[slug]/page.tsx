@@ -25,7 +25,7 @@ export default async function ProductPage({ params }: Props) {
         ))}
       </div>
       <div className="pdp__info">
-        <Link href="/shop" className="mono pdp__back">← Shop</Link>
+        <Link href="/shop" className="mono pdp__back">Back to the shop</Link>
         {p.tag && <p className="mono pdp__tag">{p.tag}</p>}
         <h1 className="pdp__name" data-split>{p.name}</h1>
         {p.note && <p className="hand pdp__note">{p.note}</p>}

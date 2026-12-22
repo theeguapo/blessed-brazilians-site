@@ -1,9 +1,13 @@
-import Scribble from '@/components/Scribble';
 import Motion from '@/components/Motion';
+import Tray from '@/components/Tray';
+import DryingLine from '@/components/DryingLine';
+import Room from '@/components/Room';
+import ContactSheet, { type Frame } from '@/components/ContactSheet';
 import SignupForm from '@/components/SignupForm';
 import ProductCard from '@/components/ProductCard';
 import Link from 'next/link';
-import { getFeatured } from '@/lib/products';
+import { getAllProducts, getFeatured } from '@/lib/products';
+import { sized } from '@/lib/img';
 
 // Re-fetch products from Wix at most every 5 minutes.
 export const revalidate = 300;
@@ -11,162 +15,75 @@ export const revalidate = 300;
 // Drop date is a GUESS until confirmed.
 const DROP_AT = '2027-01-17T19:00:00-05:00';
 
-const words = (text: string) =>
-  text.split(' ').map((w, i) => (
-    <span key={i}>
-      <span className="w">{w}</span>{' '}
-    </span>
-  ));
+const words = (text: string) => text.split(' ').map((w, i) => <span key={i}><span className="w">{w}</span>{' '}</span>);
 
-/* Contact sheet frames. Photos live in public/img: replace a file with the same name to swap it. */
+/* Lookbook frames on the contact sheet. Photos live in public/img: replace a file with the same name to swap it. */
 const LOOKS = [
-  { img: 'look-1', cap: 'Varsity, 8:12 AM' },
-  { img: 'look-2', cap: 'Hoodie, rooftop', note: 'walk anyway.' },
-  { img: 'look-3', cap: 'The steps', note: 'Sl 23' },
-  { img: 'look-4', cap: 'Beanie, 7 train' },
-  { img: 'look-5', cap: 'After service', note: 'domingo.' },
+  { img: 'look-1', name: 'The varsity, 8:12 AM' },
+  { img: 'look-2', name: 'Hoodie, before the rooftop' },
+  { img: 'look-3', name: 'The steps' },
+  { img: 'look-4', name: 'Beanie, 7 train' },
+  { img: 'look-5', name: 'After service' },
 ];
 
-const MARQUEE = ['Capítulo 01', 'Domingo', 'Queens, NY', 'São Paulo', 'Feito à mão', 'Heavyweight'];
+/* A 36-exposure roll: every piece in the shop, second photos to fill it up, lookbook shots mixed in. */
+async function getRoll(): Promise<Frame[]> {
+  const [{ items }, { items: picks }] = await Promise.all([getAllProducts(), getFeatured(8)]);
+  const picked = new Set(picks.slice(0, 4).map(p => p.id));
+  const small = (u: string) => sized(u, 480, 600);
+  const main: Frame[] = items.map(p => ({ id: p.id, img: small(p.image), name: p.name, meta: p.price, href: `/product/${p.slug}`, pick: picked.has(p.id) }));
+  const extra: Frame[] = items.filter(p => p.altImage).map(p => ({ id: `${p.id}-b`, img: small(p.altImage!), name: p.name, meta: p.price, href: `/product/${p.slug}` }));
+  const roll = [...main, ...extra].filter(f => f.img);
+  LOOKS.forEach((l, i) => roll.splice(1 + i * 7, 0, { id: l.img, img: `/img/${l.img}.jpg`, name: l.name }));
+  const n = Math.min(36, Math.floor(roll.length / 6) * 6);
+  return roll.slice(0, n);
+}
 
 export default async function Home() {
-  const { items, source } = await getFeatured(8);
+  const [{ items, source }, roll] = await Promise.all([getFeatured(8), getRoll()]);
 
   return (
     <>
       <Motion />
-
-      {/* Loader: loading the film, then the first flash */}
-      <div className="loader" aria-hidden="true">
-        <div className="loader__vf vf"><i /><i /><i /><i /></div>
-        <p className="loader__top mono"><span>Carregando filme</span><span>BB 400 · 36 exp</span></p>
-        <p className="loader__count display">00</p>
-        <p className="loader__bot mono"><span>Corona, Queens</span><span>São Paulo</span></p>
-        <div className="loader__flash" />
-      </div>
-
       <main id="top">
-        {/* Hero: dark room, your cursor is the light. Click for flash. */}
-        <section className="hero" data-cursor="Flash">
-          <div className="hero__media">
-            <img className="hero__dark" src="/img/hero.jpg" alt="" />
-            <div className="hero__lit">
-              <img src="/img/hero.jpg" alt="Placeholder: flash photo of the crew at night in Corona, Queens" />
-              <span className="hand hero__secret">Jo 1:5</span>
+        {/* 1. A print in the tray, under the safelight */}
+        <section className="hero" data-tone="red">
+          <div className="hero__pin">
+            <Tray photo="/img/hero.jpg" title={['CAPÍTULO 01']} titleTall={['CAPÍTULO', '01']} note="domingo. Jo 1:5" />
+            <h1 className="hero__h1 display">Capítulo 01</h1>
+            <div className="hero__foot">
+              <p><span className="only-fine">Stir the tray. Click for the white light.</span><span className="only-touch">Stir with your finger. Tap for the white light.</span></p>
+              <p>Out January 17</p>
             </div>
-            <div className="grain" />
-          </div>
-          <div className="hero__flash" aria-hidden="true" />
-          <div className="hero__title">
-            <p className="mono hero__kicker">Blessed Brazilians — Capítulo 01</p>
-            <h1 className="display hero__h1" data-split-manual>Capítulo&nbsp;01</h1>
-            <Scribble shape="underline" seed={7} w={600} h={60} className="hero__underline" />
-            <p className="hand hero__note write">domingo.</p>
-          </div>
-          <div className="hero__foot mono">
-            <span>Corona, Queens → São Paulo</span>
-            <span className="hero__hint">
-              <span className="only-fine">Move the light · click for flash</span>
-              <span className="only-touch">Tap for flash</span>
-            </span>
-            <span>Drop 17.01.27*</span>
           </div>
         </section>
 
-        {/* Marquee */}
-        <div className="marquee" aria-hidden="true">
-          <div className="marquee__inner">
-            {[0, 1].map(i => (
-              <span key={i} className="marquee__set">
-                {MARQUEE.map((m, j) => (
-                  <span key={j}><span className={`display${j % 2 ? ' o' : ''}`}>{m}</span><i className="mono">+</i></span>
-                ))}
-              </span>
-            ))}
-          </div>
-        </div>
+        {/* 2. Products, straight away */}
+        <DryingLine items={items} />
 
-        {/* Revelar: develop / reveal */}
-        <section className="statement">
-          <p className="statement__kicker mono" data-scramble>( 01 ) Revelar</p>
-          <div className="define">
-            <h2 className="define__word serif" data-split>re·ve·lar</h2>
-            <p className="define__phon mono">/he.ve.ˈlaʁ/ · verbo · português</p>
-            <ol className="define__list">
-              <li><span className="mono">1.</span> to develop film. To bring an image up out of the dark.</li>
-              <li><span className="mono">2.</span> to reveal what was there all along.</li>
-            </ol>
+        {/* 3. Red room, lamp out, light in */}
+        <Room>
+          <div className="room__open">
+            <h2 className="room__word display" aria-label="Revelar">Revelar</h2>
+            <p className="room__def1"><i>Portuguese, verb.</i> To develop film. To reveal what was there all along.</p>
           </div>
-          <p className="statement__text body-xl">
-            {words('It started as a')}
-            <span className="circled w">
-              youth group
-              <Scribble shape="ellipse" seed={11} w={220} h={120} stretch />
-            </span>{' '}
-            {words('in Corona, Queens. Brazilian families, borrowed basements, too many friends in one car. It still is. The clothes just got better.')}
+          <p className="room__story">
+            {words('It started as a youth group in Corona, Queens. Brazilian families, borrowed basements, too many friends in one car. It still is. The clothes just got better.')}
           </p>
-          <div className="aside-wrap">
-            <Scribble shape="arrow" seed={5} w={160} h={90} className="arrow" />
-            <p className="statement__aside hand write">every piece funds the next trip.</p>
-          </div>
-        </section>
+          <p className="room__line hand">a luz entra.</p>
+        </Room>
 
-        {/* The cross of light: a slit in a dark wall opens into the drop */}
-        <section className="aperture" id="drop">
-          <div className="aperture__pin">
-            <div className="aperture__glow" aria-hidden="true"><i /></div>
-            <div className="aperture__win">
-              <img src="/img/drop-cover.jpg" alt="Placeholder: Capítulo 01 drop cover" />
-              <div className="grain" />
-            </div>
-            <div className="aperture__shade" aria-hidden="true" />
-            <div className="vf vf--ap" aria-hidden="true"><i /><i /><i /><i /></div>
-            <div className="hud mono" aria-hidden="true">
-              <span className="hud__tl"><b className="hud__rec" /> AF-S · <span data-hud="focus">0.6 m</span></span>
-              <span className="hud__tr">BB 400 · 35mm</span>
-              <span className="hud__bl"><span data-hud="f">f/16</span> · <span data-hud="exp">1/1000</span> · ISO 400</span>
-              <span className="hud__br">Capítulo 01</span>
-            </div>
-            <p className="aperture__line hand" aria-hidden="true">a luz entra.</p>
-            <div className="aperture__title">
-              <p className="mono aperture__kicker">( 02 ) New drop · Capítulo 01</p>
-              <h2 className="display aperture__h2" data-split-manual>Domingo</h2>
-              <p className="aperture__copy">Five looks shot on a Sunday, from the church steps to the 7 train. Heavyweight cotton, made to be worn in.</p>
-            </div>
-          </div>
-        </section>
-
-        {/* Contact sheet: frames develop from negative as you scroll */}
-        <section className="film">
-          <div className="film__pin">
-            <div className="film__track">
-              <div className="film__intro">
-                <p className="mono" data-scramble>( 03 ) Contact sheet</p>
-                <h2 className="display" data-split>Rolo 01</h2>
-                <p className="film__copy">One roll, one Sunday. Every frame comes up out of the dark as you scroll.</p>
-                <p className="mono film__hint"><span className="only-fine">Keep scrolling →</span><span className="only-touch">Swipe →</span></p>
-              </div>
-              <div className="film__strip">
-                {LOOKS.map((l, i) => (
-                  <figure key={l.img} className="frame" data-frame data-cursor={`Frame ${String(i + 1).padStart(2, '0')}`}>
-                    <span className="frame__edge mono"><span>BB 400</span><span>▸ {i + 1}A</span></span>
-                    <div className="frame__img">
-                      <img src={`/img/${l.img}.jpg`} alt={`Placeholder look ${i + 1}: ${l.cap}`} loading="lazy" />
-                    </div>
-                    <figcaption className="mono">{String(i + 1).padStart(2, '0')} / {l.cap}</figcaption>
-                    {l.note && <span className="hand frame__note">{l.note}</span>}
-                  </figure>
-                ))}
-              </div>
-            </div>
-          </div>
-
+        {/* 4. White paper: the drop */}
+        <section className="drop" id="drop" data-tone="paper">
+          <h2 className="drop__h2 display" aria-label="Domingo">Domingo</h2>
+          <div className="drop__cover"><img src="/img/drop-cover.jpg" alt="Capítulo 01 drop cover" /></div>
           <div className="drop__info">
+            <p className="drop__copy">Capítulo 01. Five looks shot on a Sunday, from the church steps to the 7 train. Heavyweight cotton, made to be worn in.</p>
             <div className="countdown">
-              <p className="mono">Capítulo 01 opens in</p>
+              <p>Opens in</p>
               <div className="countdown__nums display" data-drop={DROP_AT}>
-                {[['d', 'days'], ['h', 'hrs'], ['m', 'min'], ['s', 'sec']].map(([u, label]) => (
-                  <span key={u}><b data-u={u}>00</b><i className="mono">{label}</i></span>
+                {[['d', 'days'], ['h', 'hours'], ['m', 'min'], ['s', 'sec']].map(([u, label]) => (
+                  <span key={u}><b data-u={u}>00</b><i>{label}</i></span>
                 ))}
               </div>
             </div>
@@ -174,52 +91,41 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* Shop */}
-        <section className="shop" id="shop">
-          <div className="shop__head">
-            <p className="mono" data-scramble>( 04 ) Shop</p>
-            <h2 className="display" data-split>A loja</h2>
-            <p className="mono shop__hint">Hover a piece. Each one has a note.</p>
+        {/* 5. The whole roll on the light table */}
+        <section className="roll" id="sheet" data-tone="paper">
+          <div className="roll__head">
+            <h2 className="display" data-split>Rolo 01</h2>
+            <p>Every piece we have, as negatives. The loupe shows you the real thing. Red pencil marks the ones we&apos;d print first.</p>
           </div>
-          {source === 'sample' && <p className="mono sample-note">Sample products. Live Wix products appear once the store is connected.</p>}
-          <div className="grid">
-            {items.map((p, i) => <ProductCard key={p.id} p={p} i={i} />)}
-          </div>
-          <Link className="shop__all mono" href="/shop">View all pieces →</Link>
+          <ContactSheet frames={roll} />
         </section>
 
-        {/* Archive: prints coming up in the tray */}
-        <section className="story" id="story">
+        {/* 6. The prints we picked */}
+        <section className="shop" id="shop" data-tone="paper">
+          <div className="shop__head">
+            <h2 className="display" data-split>A loja</h2>
+            <Link className="link" href="/shop">All pieces</Link>
+          </div>
+          {source === 'sample' && <p className="sample-note">Sample products. Live Wix products appear once the store is connected.</p>}
+          <div className="grid">
+            {items.map(p => <ProductCard key={p.id} p={p} />)}
+          </div>
+        </section>
+
+        {/* 7. Archive */}
+        <section className="story" id="story" data-tone="paper">
           <div className="story__stack">
             {[1, 2, 3].map(n => (
-              <img key={n} className={`polaroid p${n}`} src={`/img/story-${n}.jpg`} alt={`Placeholder archive photo ${n}`} loading="lazy" />
+              <div key={n} className={`print-card p${n}`}><span><img src={`/img/story-${n}.jpg`} alt="" loading="lazy" /></span></div>
             ))}
-            <p className="story__tray mono">Tray 02 · revelador · 20°C</p>
           </div>
           <div className="story__text">
-            <p className="mono" data-scramble>( 05 ) Archive</p>
-            <h2 className="display" data-split>Blessed looks <em className="serif">different.</em></h2>
+            <h2 className="display" data-split>Blessed looks different</h2>
             <p>No slogans on the front. The meaning is in the names, the tags and the people wearing it. Ask someone in the crew what their piece means and you&apos;ll get a story.</p>
-            <a href="#story" className="link mono">Read the story →</a>
+            <p className="hand story__note write">every piece funds the next trip.</p>
           </div>
         </section>
       </main>
-
-      {/* Design panel: review tool while fonts and accent are being chosen. Shows only with ?design=1. */}
-      <aside className="panel mono" data-panel>
-        <button className="panel__toggle" aria-expanded="false">Design ✎</button>
-        <div className="panel__body" hidden>
-          <p className="panel__title">Fonts</p>
-          <button data-set-fonts="4">4 · Revelação <small>Archivo Condensed + Instrument Serif + JetBrains Mono</small></button>
-          <button data-set-fonts="1">1 · Marcador <small>Permanent Marker + Space Grotesk</small></button>
-          <button data-set-fonts="2">2 · Editorial <small>Instrument Serif + IBM Plex Mono + Caveat</small></button>
-          <button data-set-fonts="3">3 · Rua <small>Anton + Inter Tight + Rock Salt</small></button>
-          <p className="panel__title">Accent</p>
-          <button data-set-accent="none">Black &amp; white only</button>
-          <button data-set-accent="red">Marker red <small>#E3262D</small></button>
-          <button data-set-accent="green">Bandeira green <small>#0E7A3F</small></button>
-        </div>
-      </aside>
     </>
   );
 }

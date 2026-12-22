@@ -8,8 +8,9 @@ import { useCart } from './CartProvider';
 const NAV: Array<[string, string]> = [
   ['/shop', 'Shop'],
   ['/#drop', 'Capítulo 01'],
+  ['/#sheet', 'Rolo 01'],
   ['/#story', 'Story'],
-  ['/#footer', 'Archive'],
+  
 ];
 
 export default function SiteHeader() {
@@ -34,14 +35,14 @@ export default function SiteHeader() {
         <nav className="nav__links" aria-label="Main">
           {NAV.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
         </nav>
-        <div className="nav__meta mono">
-          <span className="clock">QNS {times.qns}</span>
-          <span className="clock">SP {times.sp}</span>
-          <button className="nav__bag mono" onClick={() => setOpen(true)}>Bag <span className="badge">{count}</span></button>
+        <div className="nav__meta">
+          <span className="clock">Queens {times.qns}</span>
+          <span className="clock">São Paulo {times.sp}</span>
+          <button className="nav__bag" onClick={() => setOpen(true)}>Bag <span className="badge">{count}</span></button>
         </div>
-        <div className="nav__mobile mono">
-          <button className="nav__bag mono" onClick={() => setOpen(true)}>Bag <span className="badge">{count}</span></button>
-          <button className="nav__burger mono" aria-expanded={menu} aria-controls="mobile-menu" onClick={() => setMenu(m => !m)}>
+        <div className="nav__mobile">
+          <button className="nav__bag" onClick={() => setOpen(true)}>Bag <span className="badge">{count}</span></button>
+          <button className="nav__burger" aria-expanded={menu} aria-controls="mobile-menu" onClick={() => setMenu(m => !m)}>
             {menu ? 'Close' : 'Menu'}
           </button>
         </div>
