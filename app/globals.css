@@ -186,13 +186,14 @@ body::after { content: ''; position: fixed; inset: -50%; opacity: .075; z-index:
 .no-motion .hero__lit { -webkit-mask-image: none; mask-image: none; }
 .hero__secret { position: absolute; right: 14%; top: 26%; font-size: clamp(22px, 2.4vw, 38px); color: #fff; transform: rotate(-7deg); opacity: .9; }
 .hero__flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 3; }
-.hero__title { position: absolute; left: var(--pad); bottom: 15vh; right: var(--pad); z-index: 2; pointer-events: none; }
+/* Title sits on the empty backdrop at the top so the crew (and the pieces) stay clear */
+.hero__title { position: absolute; left: var(--pad); top: clamp(84px, 12vh, 130px); right: var(--pad); z-index: 2; pointer-events: none; }
 .hero__kicker { margin: 0 0 14px; color: #bdb9b1; }
-.hero__h1 { font-size: clamp(76px, 17vw, 300px); color: var(--paper); white-space: nowrap; }
-.hero__underline { position: relative; display: block; width: min(70vw, 900px); height: 50px; margin-top: -4px; }
+.hero__h1 { font-size: clamp(64px, 12.5vw, 230px); color: var(--paper); white-space: nowrap; }
+.hero__underline { position: relative; display: block; width: min(52vw, 700px); height: 44px; margin-top: -4px; }
 .hero__underline path { stroke: var(--paper); stroke-width: 5; }
 html[data-accent="red"] .hero__underline path, html[data-accent="green"] .hero__underline path { stroke: var(--accent); }
-.hero__note { font-size: clamp(30px, 4vw, 60px); margin: 2px 0 0 34vw; color: var(--paper); transform: rotate(-4deg); }
+.hero__note { position: absolute; left: calc(12.5vw * 4.6); top: 42%; font-size: clamp(30px, 4vw, 60px); margin: 0; color: var(--paper); transform: rotate(-6deg); }
 .hero__foot { position: absolute; left: var(--pad); right: var(--pad); bottom: 22px; display: flex; justify-content: space-between; gap: 16px; color: var(--paper); z-index: 2; }
 .hero__hint { animation: breathe 2.6s ease-in-out infinite; }
 @keyframes breathe { 50% { opacity: .35; } }
@@ -229,7 +230,7 @@ html[data-accent="red"] .hero__underline path, html[data-accent="green"] .hero__
 .aperture__pin { position: relative; height: 100svh; overflow: hidden; }
 .aperture__win, .aperture__glow { position: absolute; inset: 0; }
 .aperture__win { will-change: clip-path; }
-.aperture__win img { width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 47%; will-change: transform; }
+.aperture__win img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform-origin: 50% 47%; will-change: transform; }
 .aperture__glow { filter: blur(26px); opacity: 0; }
 .aperture__glow i { position: absolute; inset: 0; display: block; background: #fff; }
 .aperture__shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,0) 55%); opacity: 0; pointer-events: none; }
@@ -377,11 +378,11 @@ html[data-accent="red"] .footer .signup__done, html[data-accent="green"] .footer
   .nav__burger { display: block; }
   .nav__logo { font-size: 19px; }
   .exp { display: none; }
-  .hero__title { bottom: 14vh; }
-  .hero__h1 { font-size: clamp(64px, 21vw, 200px); }
-  .hero__note { margin-left: 30vw; }
+  .hero__title { top: 92px; }
+  .hero__h1 { font-size: clamp(56px, 20vw, 200px); }
+  .hero__note { position: static; margin: -40px 0 0 56vw; font-size: 28px; }
   .hero__foot span:first-child { display: none; }
-  .hero__secret { right: 10%; top: 22%; }
+  .hero__secret { right: 8%; top: 50%; }
   .aside-wrap { margin-left: 22vw; }
   .arrow { left: -90px; width: 90px; top: -60px; }
   .define__list li { grid-template-columns: 26px 1fr; }

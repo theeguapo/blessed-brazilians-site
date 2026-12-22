@@ -20,11 +20,11 @@ const words = (text: string) =>
 
 /* Contact sheet frames. Photos live in public/img: replace a file with the same name to swap it. */
 const LOOKS = [
-  { img: 'look-1', cap: 'Varsity, 8:12 AM' },
-  { img: 'look-2', cap: 'Hoodie, rooftop', note: 'walk anyway.' },
-  { img: 'look-3', cap: 'The steps', note: 'Sl 23' },
-  { img: 'look-4', cap: 'Beanie, 7 train' },
-  { img: 'look-5', cap: 'After service', note: 'domingo.' },
+  { img: 'look-1', cap: 'Hoodie, lollipop' },
+  { img: 'look-2', cap: 'Try Jesus, night tide', note: 'fishers of men.' },
+  { img: 'look-3', cap: 'Try Jesus, look up' },
+  { img: 'look-4', cap: 'Black tank, front row', note: 'Sl 23' },
+  { img: 'look-5', cap: 'God Made., back' },
 ];
 
 const MARQUEE = ['Capítulo 01', 'Domingo', 'Queens, NY', 'São Paulo', 'Feito à mão', 'Heavyweight'];
@@ -51,7 +51,7 @@ export default async function Home() {
           <div className="hero__media">
             <img className="hero__dark" src="/img/hero.jpg" alt="" />
             <div className="hero__lit">
-              <img src="/img/hero.jpg" alt="Placeholder: flash photo of the crew at night in Corona, Queens" />
+              <img src="/img/hero.jpg" alt="The Blessed Brazilians crew, seven friends in Try Jesus, Spread the Gospel and God Made. pieces" />
               <span className="hand hero__secret">Jo 1:5</span>
             </div>
             <div className="grain" />
@@ -116,7 +116,7 @@ export default async function Home() {
           <div className="aperture__pin">
             <div className="aperture__glow" aria-hidden="true"><i /></div>
             <div className="aperture__win">
-              <img src="/img/drop-cover.jpg" alt="Placeholder: Capítulo 01 drop cover" />
+              <img src="/img/drop-cover.jpg" alt="Spread the Gospel tee from the back, under a spotlight" />
               <div className="grain" />
             </div>
             <div className="aperture__shade" aria-hidden="true" />
@@ -131,7 +131,7 @@ export default async function Home() {
             <div className="aperture__title">
               <p className="mono aperture__kicker">( 02 ) New drop · Capítulo 01</p>
               <h2 className="display aperture__h2" data-split-manual>Domingo</h2>
-              <p className="aperture__copy">Five looks shot on a Sunday, from the church steps to the 7 train. Heavyweight cotton, made to be worn in.</p>
+              <p className="aperture__copy">Try Jesus. Spread the Gospel. God Made. Heavyweight cotton, made to be worn in.</p>
             </div>
           </div>
         </section>
@@ -151,7 +151,7 @@ export default async function Home() {
                   <figure key={l.img} className="frame" data-frame data-cursor={`Frame ${String(i + 1).padStart(2, '0')}`}>
                     <span className="frame__edge mono"><span>BB 400</span><span>▸ {i + 1}A</span></span>
                     <div className="frame__img">
-                      <img src={`/img/${l.img}.jpg`} alt={`Placeholder look ${i + 1}: ${l.cap}`} loading="lazy" />
+                      <img src={`/img/${l.img}.jpg`} alt={`Look ${i + 1}: ${l.cap}`} loading="lazy" />
                     </div>
                     <figcaption className="mono">{String(i + 1).padStart(2, '0')} / {l.cap}</figcaption>
                     {l.note && <span className="hand frame__note">{l.note}</span>}
@@ -192,7 +192,7 @@ export default async function Home() {
         <section className="story" id="story">
           <div className="story__stack">
             {[1, 2, 3].map(n => (
-              <img key={n} className={`polaroid p${n}`} src={`/img/story-${n}.jpg`} alt={`Placeholder archive photo ${n}`} loading="lazy" />
+              <img key={n} className={`polaroid p${n}`} src={`/img/story-${n}.jpg`} alt={`Archive photo ${n} of the crew`} loading="lazy" />
             ))}
             <p className="story__tray mono">Tray 02 · revelador · 20°C</p>
           </div>
