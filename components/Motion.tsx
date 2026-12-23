@@ -238,6 +238,8 @@ export default function Motion() {
         // the cross takes shape
         .to(S, { a: () => vmin() * 0.016, side: () => vmin() * 0.17, top: () => vmin() * 0.15, bot: () => vmin() * 0.36, duration: 0.3, ease: 'power2.out' }, 0)
         .fromTo('.aperture__win img', { scale: 1.45 }, { scale: 1, duration: 1 }, 0)
+        // keep the shirt print (about a third of the way down the photo) under the cross, then settle as it opens
+        .fromTo('.aperture__win img', { yPercent: 14 }, { yPercent: 0, duration: 0.17, ease: 'power2.inOut' }, 0.45)
         // light pours through the slit, then settles to the real exposure as it opens
         .fromTo('.aperture__win img', { filter: 'brightness(2.4) contrast(1.15)' }, { filter: 'brightness(1) contrast(1)', duration: 0.35 }, 0.45)
         .fromTo('.aperture__glow', { opacity: 0 }, { opacity: 0.85, duration: 0.25 }, 0.05)

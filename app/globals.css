@@ -230,7 +230,7 @@ html[data-accent="red"] .hero__underline path, html[data-accent="green"] .hero__
 .aperture__pin { position: relative; height: 100svh; overflow: hidden; }
 .aperture__win, .aperture__glow { position: absolute; inset: 0; }
 .aperture__win { will-change: clip-path; }
-.aperture__win img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform-origin: 50% 47%; will-change: transform; }
+.aperture__win img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; transform-origin: 50% 33%; will-change: transform; }
 .aperture__glow { filter: blur(26px); opacity: 0; }
 .aperture__glow i { position: absolute; inset: 0; display: block; background: #fff; }
 .aperture__shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,0) 55%); opacity: 0; pointer-events: none; }
