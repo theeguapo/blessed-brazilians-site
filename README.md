@@ -25,7 +25,7 @@ In Portuguese, *revelar* means both **to develop film** and **to reveal**. The w
 | Loader | Film loads, the frame counter runs 00 → 36, then a camera flash (full version once per visit) |
 | Hero | The photo sits in the dark. Your cursor is a flashlight (on phones it wanders by itself). Click or tap for a flash. A hidden "Jo 1:5" only shows under the light. Scrolling floods the room with light. |
 | Revelar | A dictionary entry for *re·ve·lar*, then the youth-group story lighting up word by word |
-| The cross of light | Pinned. A tiny focus mark in a black viewfinder opens into a slit of light shaped like a cross (think Tadao Ando's Church of the Light), holds on "a luz entra.", then opens all the way into the drop photo and "Domingo" |
+| The cross of light | Pinned. A tiny focus mark in a black viewfinder opens into a slit of light shaped like a cross (think Tadao Ando's Church of the Light), holds on "a luz entra.", then opens all the way into the drop photo and "Spread the / Gospel" |
 | Contact sheet | Sideways film strip with sprocket holes, 8 frames in full color. A warm light leak washes across each frame as it passes, frames tilt toward the cursor, and the strip leans with your scroll speed |
 | Shop | Product photos wipe up into view with a quick flash that settles (always full color); the cursor frames each piece like a viewfinder |
 | Archive | Polaroids come up out of an overexposed flash, in full color, and tilt toward the cursor |
@@ -68,7 +68,7 @@ Replace a file with the same name. Keep roughly the same shape.
 - In Wix Headless settings, add the live site's domain as an allowed redirect domain so checkout returns to it.
 - Email sign-up (the forms do nothing yet; they say so on submit).
 - Hosting (Vercel suggested) and pointing the domain at it.
-- Guesses to confirm: drop name "Domingo", drop date 17 Jan 2027, the product notes and verse references.
+- Guesses to confirm: drop date 17 Jan 2027, the product notes and verse references.
 
 ## Email sign-ups (Wix contacts)
 

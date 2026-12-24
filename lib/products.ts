@@ -32,9 +32,9 @@ export type ProductDetail = Product & {
 
 /* Hidden notes, keyed by Wix product slug. GUESSES until Bryan confirms them. */
 const NOTES: Record<string, { note: string; tag?: string }> = {
-  'two-tone-fleeced-varsity-jacket': { note: 'team before the jersey.', tag: 'Capítulo 01' },
+  'two-tone-fleeced-varsity-jacket': { note: 'team before the jersey.', tag: 'New' },
   'heavyweight-sunfade-oversized-hoodie': { note: 'Sl 23. walk anyway.' },
-  'oversized-vertical-stripe-boxy-shirt': { note: 'sunday best, monday too.', tag: 'Capítulo 01' },
+  'oversized-vertical-stripe-boxy-shirt': { note: 'church fit, every day.', tag: 'New' },
   'loose-cotton-short-sleeve-polo-shirt': { note: 'Js 24:15. we chose.' },
   'blessed-beanie': { note: 'warm heads, warm hearts.' },
   'vintage-washed-long-sleeve-t-shirt': { note: 'the basics never left.' },

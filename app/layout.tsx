@@ -9,7 +9,7 @@ import MotionRoot from '@/components/MotionRoot';
 
 export const metadata: Metadata = {
   title: { default: 'Blessed Brazilians', template: '%s · Blessed Brazilians' },
-  description: 'Streetwear from Corona, Queens. Brazilian roots. Capítulo 01 out soon.',
+  description: 'Streetwear from Corona, Queens. Brazilian roots. From our youth group in Corona, Queens.',
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1 };

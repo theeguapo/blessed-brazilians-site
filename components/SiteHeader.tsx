@@ -7,9 +7,9 @@ import { useCart } from './CartProvider';
 
 const NAV: Array<[string, string]> = [
   ['/shop', 'Shop'],
-  ['/#drop', 'Capítulo 01'],
+  ['/#drop', 'New drop'],
   ['/#story', 'Story'],
-  ['/#footer', 'Archive'],
+  ['/#visit', 'Find us'],
 ];
 
 export default function SiteHeader() {

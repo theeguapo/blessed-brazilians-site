@@ -91,7 +91,7 @@ export default function Motion() {
       /* ---------- Hero: a flashlight in a dark room ---------- */
       const hero = $('.hero');
       const lit = $('.hero__lit');
-      const heroSplit = SplitText.create('.hero__h1', { type: 'chars', mask: 'chars', charsClass: 'ch' });
+      const heroSplit = SplitText.create('.hero__h1', { type: 'words,chars', mask: 'chars', charsClass: 'ch' });
       gsap.set('.hero__h1', { opacity: 1 });
       const L = { x: innerWidth * 0.64, y: innerHeight * 0.42, tx: innerWidth * 0.64, ty: innerHeight * 0.42, r: 0, scroll: 0, flash: 0 };
       let lastMove = -1e9;

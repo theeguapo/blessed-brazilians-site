@@ -30,7 +30,12 @@ const LOOKS = [
   { img: 'look-8', cap: 'Fruit of the Spirit', note: 'Gl 5:22' },
 ];
 
-const MARQUEE = ['Capítulo 01', 'Domingo', 'Queens, NY', 'São Paulo', 'Feito à mão', 'Heavyweight'];
+const MARQUEE = ['Try Jesus', 'Corona, Queens', 'Spread the Gospel', 'God Made.', 'Whatever God says', 'Fruit of the Spirit'];
+
+/* Home church. Address from public church directories (devout.org, churcheslist.com, disciplepair.com). */
+const CHURCH = { name: 'Luso Brazilian Church', street: '96-11 34th Ave', city: 'Corona, NY 11368' };
+const MAPS = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Luso Brazilian Church 96-11 34th Ave Corona NY 11368');
+const IG = 'https://www.instagram.com/blessed_brazilians';
 
 export default async function Home() {
   const { items, source } = await getFeatured(8);
@@ -44,7 +49,7 @@ export default async function Home() {
         <div className="loader__vf vf"><i /><i /><i /><i /></div>
         <p className="loader__top mono"><span>Carregando filme</span><span>BB 400 · 36 exp</span></p>
         <p className="loader__count display">00</p>
-        <p className="loader__bot mono"><span>Corona, Queens</span><span>São Paulo</span></p>
+        <p className="loader__bot mono"><span>Corona, Queens</span><span>@blessed_brazilians</span></p>
         <div className="loader__flash" />
       </div>
 
@@ -61,13 +66,15 @@ export default async function Home() {
           </div>
           <div className="hero__flash" aria-hidden="true" />
           <div className="hero__title">
-            <p className="mono hero__kicker">Blessed Brazilians — Capítulo 01</p>
-            <h1 className="display hero__h1" data-split-manual>Capítulo&nbsp;01</h1>
+            <p className="mono hero__kicker">Blessed Brazilians · Corona, Queens</p>
+            <div className="hero__hwrap">
+              <h1 className="display hero__h1" data-split-manual>Luz do mundo</h1>
+              <p className="hand hero__note write">Mt 5:14</p>
+            </div>
             <Scribble shape="underline" seed={7} w={600} h={60} className="hero__underline" />
-            <p className="hand hero__note write">domingo.</p>
           </div>
           <div className="hero__foot mono">
-            <span>Corona, Queens → São Paulo</span>
+            <span>Corona, Queens, NY</span>
             <span className="hero__hint">
               <span className="only-fine">Move the light · click for flash</span>
               <span className="only-touch">Tap for flash</span>
@@ -106,11 +113,11 @@ export default async function Home() {
               youth group
               <Scribble shape="ellipse" seed={11} w={220} h={120} stretch />
             </span>{' '}
-            {words('in Corona, Queens. Brazilian families, borrowed basements, too many friends in one car. It still is. The clothes just got better.')}
+            {words('at a Brazilian church in Corona, Queens. Same friends, same church, same faith. We just started making the clothes we wanted to wear.')}
           </p>
           <div className="aside-wrap">
             <Scribble shape="arrow" seed={5} w={160} h={90} className="arrow" />
-            <p className="statement__aside hand write">every piece funds the next trip.</p>
+            <p className="statement__aside hand write">every piece supports the youth group.</p>
           </div>
         </section>
 
@@ -128,12 +135,12 @@ export default async function Home() {
               <span className="hud__tl"><b className="hud__rec" /> AF-S · <span data-hud="focus">0.6 m</span></span>
               <span className="hud__tr">BB 400 · 35mm</span>
               <span className="hud__bl"><span data-hud="f">f/16</span> · <span data-hud="exp">1/1000</span> · ISO 400</span>
-              <span className="hud__br">Capítulo 01</span>
+              <span className="hud__br">Corona, NY</span>
             </div>
             <p className="aperture__line hand" aria-hidden="true">a luz entra.</p>
             <div className="aperture__title">
-              <p className="mono aperture__kicker">( 02 ) New drop · Capítulo 01</p>
-              <h2 className="display aperture__h2" data-split-manual>Domingo</h2>
+              <p className="mono aperture__kicker">( 02 ) New drop · Spread the</p>
+              <h2 className="display aperture__h2" data-split-manual>Gospel</h2>
               <p className="aperture__copy">Try Jesus. Spread the Gospel. God Made. Heavyweight cotton, made to be worn in.</p>
             </div>
           </div>
@@ -144,9 +151,9 @@ export default async function Home() {
           <div className="film__pin">
             <div className="film__track">
               <div className="film__intro">
-                <p className="mono" data-scramble>( 03 ) Contact sheet</p>
-                <h2 className="display" data-split>Rolo 01</h2>
-                <p className="film__copy">One roll. Real friends, real pieces, shot wherever we were.</p>
+                <p className="mono" data-scramble>( 03 ) Lookbook</p>
+                <h2 className="display" data-split>The youth</h2>
+                <p className="film__copy">No models. Just people from our youth group, wearing what we make.</p>
                 <p className="mono film__hint"><span className="only-fine">Keep scrolling →</span><span className="only-touch">Swipe →</span></p>
               </div>
               <div className="film__strip">
@@ -167,7 +174,7 @@ export default async function Home() {
 
           <div className="drop__info">
             <div className="countdown">
-              <p className="mono">Capítulo 01 opens in</p>
+              <p className="mono">Next drop opens in</p>
               <div className="countdown__nums display" data-drop={DROP_AT}>
                 {[['d', 'days'], ['h', 'hrs'], ['m', 'min'], ['s', 'sec']].map(([u, label]) => (
                   <span key={u}><b data-u={u}>00</b><i className="mono">{label}</i></span>
@@ -182,7 +189,7 @@ export default async function Home() {
         <section className="shop" id="shop">
           <div className="shop__head">
             <p className="mono" data-scramble>( 04 ) Shop</p>
-            <h2 className="display" data-split>A loja</h2>
+            <h2 className="display" data-split>The pieces</h2>
             <p className="mono shop__hint">Hover a piece. Each one has a note.</p>
           </div>
           {source === 'sample' && <p className="mono sample-note">Sample products. Live Wix products appear once the store is connected.</p>}
@@ -198,13 +205,36 @@ export default async function Home() {
             {[1, 2, 3].map(n => (
               <img key={n} data-tilt className={`polaroid p${n}`} src={`/img/story-${n}.jpg`} alt={`Archive photo ${n} of the crew`} loading="lazy" />
             ))}
-            <p className="story__tray mono">Tray 02 · revelador · 20°C</p>
+            <p className="story__tray mono">Youth group · Corona, Queens</p>
           </div>
           <div className="story__text">
             <p className="mono" data-scramble>( 05 ) Archive</p>
             <h2 className="display" data-split>Blessed looks <em className="serif">different.</em></h2>
-            <p>No slogans on the front. The meaning is in the names, the tags and the people wearing it. Ask someone in the crew what their piece means and you&apos;ll get a story.</p>
-            <a href="#story" className="link mono">Read the story →</a>
+            <p>Every piece starts with a verse or a word we actually live by. Ask anyone in the crew what theirs means and you&apos;ll get a story, not a sales pitch.</p>
+            <a href={IG} target="_blank" rel="noopener noreferrer" className="link mono">More on Instagram →</a>
+          </div>
+        </section>
+
+        {/* Find us: the home church */}
+        <section className="visit" id="visit">
+          <div className="visit__head">
+            <p className="mono" data-scramble>( 06 ) Find us</p>
+            <h2 className="display" data-split>Corona, Queens</h2>
+            <p className="hand visit__note write">where it all started.</p>
+          </div>
+          <div className="visit__cols">
+            <div className="visit__col">
+              <p className="mono visit__label">Home church</p>
+              <address className="visit__addr">
+                {CHURCH.name}<br />{CHURCH.street}<br />{CHURCH.city}
+              </address>
+              <a href={MAPS} target="_blank" rel="noopener noreferrer" className="link mono">Directions →</a>
+            </div>
+            <div className="visit__col">
+              <p className="mono visit__label">Instagram</p>
+              <a href={IG} target="_blank" rel="noopener noreferrer" className="visit__ig" data-frame data-cursor="Follow">@blessed_brazilians</a>
+              <p className="visit__small">Drops, fits and the youth group. DM us with any questions.</p>
+            </div>
           </div>
         </section>
       </main>

@@ -2,8 +2,7 @@ import Link from 'next/link';
 import SignupForm from './SignupForm';
 
 const LINKS: Array<[string, string]> = [
-  ['/shop', 'Shop'], ['/#drop', 'Capítulo 01'], ['/#story', 'Story'], ['/#footer', 'Archive'],
-  ['/#footer', 'Size guide'], ['/#footer', 'Contact'],
+  ['/shop', 'Shop'], ['/#drop', 'New drop'], ['/#story', 'Story'], ['/#visit', 'Find us'],
 ];
 
 export default function SiteFooter() {
@@ -28,7 +27,7 @@ export default function SiteFooter() {
       </div>
       <div className="footer__base mono">
         <span>© {new Date().getFullYear()} Blessed Brazilians</span>
-        <span>Corona, Queens, NY</span>
+        <span>Luso Brazilian Church · 96-11 34th Ave, Corona, NY</span>
         <span className="hand footer__secret">Jo 15:5</span>
       </div>
     </footer>
