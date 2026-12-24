@@ -21,10 +21,13 @@ const words = (text: string) =>
 /* Contact sheet frames. Photos live in public/img: replace a file with the same name to swap it. */
 const LOOKS = [
   { img: 'look-1', cap: 'Hoodie, lollipop' },
-  { img: 'look-2', cap: 'Try Jesus, night tide', note: 'fishers of men.' },
-  { img: 'look-3', cap: 'Try Jesus, look up' },
-  { img: 'look-4', cap: 'Black tank, front row', note: 'Sl 23' },
-  { img: 'look-5', cap: 'God Made., back' },
+  { img: 'look-2', cap: 'Whatever God says' },
+  { img: 'look-3', cap: 'Try Jesus, night tide', note: 'fishers of men.' },
+  { img: 'look-4', cap: 'Whatever God says, on stage' },
+  { img: 'look-5', cap: 'Try Jesus, look up' },
+  { img: 'look-6', cap: 'Whatever God says, outside', note: 'Jo 2:5' },
+  { img: 'look-7', cap: 'Grey set, BB' },
+  { img: 'look-8', cap: 'Fruit of the Spirit', note: 'Gl 5:22' },
 ];
 
 const MARQUEE = ['Capítulo 01', 'Domingo', 'Queens, NY', 'São Paulo', 'Feito à mão', 'Heavyweight'];
@@ -143,15 +146,16 @@ export default async function Home() {
               <div className="film__intro">
                 <p className="mono" data-scramble>( 03 ) Contact sheet</p>
                 <h2 className="display" data-split>Rolo 01</h2>
-                <p className="film__copy">One roll, one Sunday. Every frame comes up out of the dark as you scroll.</p>
+                <p className="film__copy">One roll. Real friends, real pieces, shot wherever we were.</p>
                 <p className="mono film__hint"><span className="only-fine">Keep scrolling →</span><span className="only-touch">Swipe →</span></p>
               </div>
               <div className="film__strip">
                 {LOOKS.map((l, i) => (
-                  <figure key={l.img} className="frame" data-frame data-cursor={`Frame ${String(i + 1).padStart(2, '0')}`}>
+                  <figure key={l.img} className="frame" data-frame data-tilt data-cursor={`Frame ${String(i + 1).padStart(2, '0')}`}>
                     <span className="frame__edge mono"><span>BB 400</span><span>▸ {i + 1}A</span></span>
                     <div className="frame__img">
                       <img src={`/img/${l.img}.jpg`} alt={`Look ${i + 1}: ${l.cap}`} loading="lazy" />
+                      <span className="frame__leak" aria-hidden="true" />
                     </div>
                     <figcaption className="mono">{String(i + 1).padStart(2, '0')} / {l.cap}</figcaption>
                     {l.note && <span className="hand frame__note">{l.note}</span>}
@@ -192,7 +196,7 @@ export default async function Home() {
         <section className="story" id="story">
           <div className="story__stack">
             {[1, 2, 3].map(n => (
-              <img key={n} className={`polaroid p${n}`} src={`/img/story-${n}.jpg`} alt={`Archive photo ${n} of the crew`} loading="lazy" />
+              <img key={n} data-tilt className={`polaroid p${n}`} src={`/img/story-${n}.jpg`} alt={`Archive photo ${n} of the crew`} loading="lazy" />
             ))}
             <p className="story__tray mono">Tray 02 · revelador · 20°C</p>
           </div>

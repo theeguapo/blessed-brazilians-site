@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { gsap, ScrollTrigger, SplitText, getLenis, prefersReduced, setupGsap, NEGATIVE, DEVELOPED } from '@/lib/smooth';
+import { gsap, ScrollTrigger, SplitText, getLenis, prefersReduced, setupGsap, FLASHED, NORMAL } from '@/lib/smooth';
 
 /* Site-wide motion, mounted once in the layout:
    - the viewfinder cursor (focus brackets that frame what you hover)
@@ -224,6 +224,7 @@ export default function MotionRoot() {
 
     if (reduce) return () => timers.forEach(clearTimeout);
 
+    const tiltOff: Array<() => void> = [];
     const ctx = gsap.context(() => {
       /* Titles rise letter by letter out of a mask */
       document.querySelectorAll<HTMLElement>('[data-split]').forEach(el => {
@@ -249,13 +250,34 @@ export default function MotionRoot() {
         });
       });
 
-      /* Photos develop from negative to print as they arrive */
+      /* Photos arrive in full color: a wipe up from the bottom with a quick flash that settles */
       const dev = gsap.utils.toArray<HTMLElement>('[data-develop]');
       if (dev.length) {
-        gsap.set(dev, { filter: NEGATIVE });
+        gsap.set(dev, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.14, filter: FLASHED });
         ScrollTrigger.batch(dev, {
           start: 'top 92%', once: true,
-          onEnter: b => gsap.to(b, { filter: DEVELOPED, duration: 1.8, ease: 'power2.inOut', stagger: 0.12, clearProps: 'filter' }),
+          onEnter: b => gsap.to(b, {
+            clipPath: 'inset(0% 0% 0% 0%)', scale: 1, filter: NORMAL, duration: 1.4, ease: 'expo.out', stagger: 0.1,
+            clearProps: 'filter,scale',
+          }),
+        });
+      }
+
+      /* Photos you can pick up: they tilt toward the cursor (mouse only) */
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll<HTMLElement>('[data-tilt]').forEach(el => {
+          gsap.set(el, { transformPerspective: 900 });
+          const rx = gsap.quickTo(el, 'rotationX', { duration: 0.6, ease: 'power3' });
+          const ry = gsap.quickTo(el, 'rotationY', { duration: 0.6, ease: 'power3' });
+          const move = (e: PointerEvent) => {
+            const r = el.getBoundingClientRect();
+            ry(((e.clientX - r.left) / r.width - 0.5) * 14);
+            rx(-((e.clientY - r.top) / r.height - 0.5) * 14);
+          };
+          const leave = () => { rx(0); ry(0); };
+          el.addEventListener('pointermove', move);
+          el.addEventListener('pointerleave', leave);
+          tiltOff.push(() => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); });
         });
       }
 
@@ -278,6 +300,7 @@ export default function MotionRoot() {
     return () => {
       timers.forEach(clearTimeout);
       window.removeEventListener('load', refresh);
+      tiltOff.forEach(f => f());
       ctx.revert();
     };
   }, [pathname]);

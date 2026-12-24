@@ -26,11 +26,13 @@ In Portuguese, *revelar* means both **to develop film** and **to reveal**. The w
 | Hero | The photo sits in the dark. Your cursor is a flashlight (on phones it wanders by itself). Click or tap for a flash. A hidden "Jo 1:5" only shows under the light. Scrolling floods the room with light. |
 | Revelar | A dictionary entry for *re·ve·lar*, then the youth-group story lighting up word by word |
 | The cross of light | Pinned. A tiny focus mark in a black viewfinder opens into a slit of light shaped like a cross (think Tadao Ando's Church of the Light), holds on "a luz entra.", then opens all the way into the drop photo and "Domingo" |
-| Contact sheet | Sideways film strip with sprocket holes. Each frame develops from negative to print as it passes, and the strip leans with your scroll speed |
-| Shop | Product photos develop from negative as they arrive; the cursor frames each piece like a viewfinder |
-| Archive | Polaroids come up out of blank paper like prints in a developer tray |
+| Contact sheet | Sideways film strip with sprocket holes, 8 frames in full color. A warm light leak washes across each frame as it passes, frames tilt toward the cursor, and the strip leans with your scroll speed |
+| Shop | Product photos wipe up into view with a quick flash that settles (always full color); the cursor frames each piece like a viewfinder |
+| Archive | Polaroids come up out of an overexposed flash, in full color, and tilt toward the cursor |
 | Footer | The wordmark sits in the dark until your light passes over it. "a luz brilha nas trevas. Jo 1:5" is hidden there |
 | Everywhere | Viewfinder cursor, iris (camera aperture) transition between pages, a "36 exp" frame counter on the right edge, moving film grain |
+
+Photos are never shown in black and white: every effect keeps their real colors.
 
 Everything turns off for visitors who ask their device for reduced motion: they get the same page, fully lit and still.
 
@@ -40,10 +42,10 @@ Replace a file with the same name. Keep roughly the same shape.
 
 | File | Where | Shape |
 |---|---|---|
-| `hero.jpg` | Hero (dark room + flashlight) | Landscape, ~1800×1100 |
-| `drop-cover.jpg` | Revealed through the cross of light | Landscape, ~2000×1250. Strong light in the middle reads best |
-| `look-1.jpg` … `look-5.jpg` | Contact sheet frames | Portrait 3:4, ~900×1200 |
-| `story-1.jpg` … `story-3.jpg` | Archive polaroids | Portrait, ~700×850 |
+| `hero.jpg` | Hero (dark room + flashlight) | Landscape 16:9, 3840×2160 |
+| `drop-cover.jpg` | Revealed through the cross of light | Landscape 16:9, 3840×2160. Subject centered, key detail about a third of the way down |
+| `look-1.jpg` … `look-8.jpg` | Contact sheet frames | Portrait 3:4, 1200×1600 |
+| `story-1.jpg` … `story-3.jpg` | Archive polaroids | Portrait 4:5, 1000×1250 |
 
 ## How the pieces fit
 | File | What it does |

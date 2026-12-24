@@ -35,10 +35,9 @@ export function getLenis(): Lenis | null {
   return lenis;
 }
 
-/* Film "negative" and developed print, used for the develop-on-scroll effect. Same filter list so GSAP can blend them. */
-export const NEGATIVE = 'invert(1) grayscale(1) contrast(1.35) brightness(1.05) blur(0px)';
-export const DEVELOPED = 'invert(0) grayscale(0) contrast(1) brightness(1) blur(0px)';
-/* A print in the developer tray: starts as blank paper. */
-export const PAPER = 'invert(0) grayscale(1) contrast(0.3) brightness(2.2) blur(3px)';
+/* Photos always stay in their real colors. These are the only filter states used:
+   an overexposed flash that settles into the normal photo (same filter list so GSAP can blend them). */
+export const FLASHED = 'brightness(1.75) contrast(0.8) blur(2px)';
+export const NORMAL = 'brightness(1) contrast(1) blur(0px)';
 
 export { gsap, ScrollTrigger, SplitText };

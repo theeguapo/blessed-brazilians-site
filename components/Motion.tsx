@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { gsap, ScrollTrigger, SplitText, getLenis, prefersReduced, setupGsap, NEGATIVE, DEVELOPED, PAPER } from '@/lib/smooth';
+import { gsap, ScrollTrigger, SplitText, getLenis, prefersReduced, setupGsap, FLASHED, NORMAL } from '@/lib/smooth';
 
 /* Homepage scenes ("Revelação": the site works like a darkroom).
    Loader -> hero flashlight + flash -> marquee -> "revelar" -> the cross of light -> contact sheet -> shop -> prints in the tray.
@@ -269,7 +269,9 @@ export default function Motion() {
         });
         $$('.frame').forEach(fr => {
           const img = fr.querySelector('img');
-          gsap.fromTo(img, { filter: NEGATIVE }, { filter: DEVELOPED, ease: 'none', scrollTrigger: { trigger: fr, containerAnimation: slide, start: 'left 92%', end: 'left 38%', scrub: true } });
+          // a warm light leak washes across each frame as it passes the middle
+          const leak = fr.querySelector('.frame__leak');
+          if (leak) gsap.fromTo(leak, { xPercent: -110, opacity: 0 }, { keyframes: { xPercent: [-110, 0, 110], opacity: [0, 1, 0] }, ease: 'none', scrollTrigger: { trigger: fr, containerAnimation: slide, start: 'left 85%', end: 'left 15%', scrub: true } });
           gsap.fromTo(img, { xPercent: -7 }, { xPercent: 7, ease: 'none', scrollTrigger: { trigger: fr, containerAnimation: slide, start: 'left right', end: 'right left', scrub: true } });
           const note = fr.querySelector('.frame__note');
           if (note) gsap.to(note, { clipPath: 'inset(-20% -5% -20% -4%)', duration: 0.9, ease: 'power2.inOut', scrollTrigger: { trigger: fr, containerAnimation: slide, start: 'left 45%', once: true } });
@@ -296,8 +298,8 @@ export default function Motion() {
           },
         });
         $$('.frame').forEach(fr => {
-          const img = fr.querySelector('img');
-          gsap.fromTo(img, { filter: NEGATIVE }, { filter: DEVELOPED, ease: 'none', scrollTrigger: { trigger: fr, scroller: track, horizontal: true, start: 'left 100%', end: 'left 20%', scrub: true } });
+          const leak = fr.querySelector('.frame__leak');
+          if (leak) gsap.fromTo(leak, { xPercent: -110, opacity: 0 }, { keyframes: { xPercent: [-110, 0, 110], opacity: [0, 1, 0] }, ease: 'none', scrollTrigger: { trigger: fr, scroller: track, horizontal: true, start: 'left 95%', end: 'left 5%', scrub: true } });
           const note = fr.querySelector('.frame__note');
           if (note) gsap.set(note, { clipPath: 'inset(-20% -5% -20% -4%)' });
         });
@@ -306,9 +308,9 @@ export default function Motion() {
 
       gsap.from('.countdown__nums span', { yPercent: 60, opacity: 0, stagger: 0.08, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.drop__info', start: 'top 80%' } });
 
-      /* ---------- Archive: prints come up in the developer tray ---------- */
-      gsap.fromTo('.polaroid', { filter: PAPER }, {
-        filter: DEVELOPED, stagger: 0.25, ease: 'none',
+      /* ---------- Archive: prints come up out of an overexposed flash, in full color ---------- */
+      gsap.fromTo('.polaroid', { filter: FLASHED }, {
+        filter: NORMAL, stagger: 0.25, ease: 'none',
         scrollTrigger: { trigger: '.story', start: 'top 80%', end: 'center 55%', scrub: true },
       });
       ([['.p1', -60, -4], ['.p2', -150, 8], ['.p3', -20, -3]] as const).forEach(([s, y, rotate]) =>
